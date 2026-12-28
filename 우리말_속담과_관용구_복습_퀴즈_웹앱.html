@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>똑똑 우리말 속담·관용구 복습 퀴즈</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning: #78350f;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.18);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Mode Switcher */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+    .header-copy {
+      max-width: 65ch;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .segmented-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+    .nav-pill:active {
+      transform: var(--press-scale);
+    }
+    .nav-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pill.is-active .nav-badge {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Sticker Cards & Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-lg {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-pink { box-shadow: var(--shadow-pink); }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container-high); }
+
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-error);
+    }
+
+    /* Inputs & Form Layout */
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .pill-input, .pill-select {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-select {
+      padding-right: var(--space-xl);
+    }
+    .pill-input:focus, .pill-select:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Set Selector Grid */
+    .set-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .set-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .set-option:hover {
+      transform: var(--lift);
+      border-color: var(--secondary);
+    }
+    .set-option.is-selected {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .set-option-title {
+      font-weight: 800;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .set-option-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .set-option.is-selected .set-option-title {
+      color: var(--primary);
+    }
+
+    /* Entry 2-column Asymmetric Layout */
+    .entry-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .concept-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      margin-bottom: var(--space-md);
+    }
+    .concept-box:last-child { margin-bottom: 0; }
+    .concept-tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+    }
+    .tag-pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-positive);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-warning);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .inline-message {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .inline-info {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Active Quiz View */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .student-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-chip.is-pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .pill-chip.is-retry {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Lollipop Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-fill.is-retry {
+      background: var(--secondary);
+    }
+    .progress-text {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .question-card {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.4;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .question-context {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin-bottom: var(--space-lg);
+      line-height: 1.65;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .options-grid.is-ox {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 54px;
+      width: 100%;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      text-align: left;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+    .option-btn.is-ox-card {
+      justify-content: center;
+      flex-direction: column;
+      min-height: 112px;
+      font-size: var(--headline-size);
+    }
+    .option-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-correct .option-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      box-shadow: var(--shadow-error);
+    }
+    .option-btn.is-wrong .option-num {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+    }
+    .feedback-meaning {
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 600;
+    }
+    .feedback-example {
+      margin: 0 0 var(--space-md) 0;
+      font-size: var(--body-size);
+      opacity: 0.92;
+    }
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Result & Wrong-Answer Notebook */
+    .result-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+    .score-display {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .big-score {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-sub {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .notebook-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .notebook-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .notebook-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .answer-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: var(--label-size);
+    }
+    .ans-col-label {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    /* Teacher Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value.is-pink { color: var(--primary); }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .teacher-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dashboard-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 170px) minmax(0, 170px);
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    .data-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .data-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    .data-table tbody tr.is-selected-row td {
+      background: var(--secondary-container);
+    }
+
+    .chart-box {
+      min-height: 240px;
+      width: 100%;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .empty-state h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* QR View */
+    .qr-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .qr-layout.is-projector {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .qr-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .qr-frame {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-url-caption {
+      max-width: 100%;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    /* Container Query on Card Wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .answer-compare { grid-template-columns: 1fr; }
+    }
+
+    /* Visibility Utility */
+    .is-hidden { display: none !important; }
+
+    /* Animations */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-in {
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    @media (max-width: 860px) {
+      .entry-layout,
+      .dashboard-split,
+      .qr-layout,
+      .result-hero {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .card-lg {
+        padding: var(--space-lg);
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .options-grid.is-ox {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Static Header -->
+    <header class="app-header">
+      <div class="header-copy">
+        <div class="kicker">초등 문해력 복습 · 속담과 관용구 (1~50회 &amp; 영상 특집)</div>
+        <h1 class="display-title">똑똑 우리말 <em>속담·관용구</em> 복습 퀴즈</h1>
+        <p class="subtitle">번호와 이름을 입력하고 재미있는 문제를 풀어 보세요. 틀린 문제는 오답 노트에서 다시 도전할 수 있어요.</p>
+      </div>
+
+      <nav class="segmented-nav" aria-label="화면 모드 전환">
+        <button type="button" class="nav-pill is-active" id="tab-student" onclick="switchMode('student')">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>학생 퀴즈</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-teacher" onclick="switchMode('teacher')">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+          <span>교사 대시보드</span>
+          <span class="nav-badge" id="nav-submission-count">0</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-qr" onclick="switchMode('qr')">
+          <i data-lucide="qr-code" aria-hidden="true"></i>
+          <span>QR 코드 공유</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: STUDENT QUIZ MODE -->
+    <main id="view-student">
+      <!-- 1A. Student Entry -->
+      <section id="student-entry" class="entry-layout animate-in">
+        <div class="card card-lg card-pink">
+          <h2 class="section-title">출석 정보를 입력하고 입장하세요</h2>
+          <p class="section-sub">번호와 이름을 정확히 적으면 선생님이 내 점수를 바로 확인할 수 있어요.</p>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="input-student-no" class="field-label">번호 (1~50)</label>
+              <input type="number" id="input-student-no" class="pill-input" min="1" max="50" inputmode="numeric" placeholder="예: 7">
+            </div>
+            <div class="field-group">
+              <label for="input-student-name" class="field-label">학생 이름</label>
+              <input type="text" id="input-student-name" class="pill-input" maxlength="20" placeholder="예: 김하늘">
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-sm);">
+            <span class="field-label">도전할 복습 퀴즈 선택</span>
+          </div>
+          <div class="set-grid" id="quiz-set-grid"></div>
+
+          <div id="entry-error" class="inline-message inline-error is-hidden" role="alert"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>퀴즈 시작하기</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="card card-sky">
+          <h2 class="section-title">출발 전 잠깐! 개념 맛보기</h2>
+          <p class="section-sub">문제 속 핵심 힌트가 들어 있어요.</p>
+
+          <div class="concept-box">
+            <span class="concept-tag tag-pink">속담이란?</span>
+            <p style="margin: 0;">옛날부터 말로 전해 내려온 말로, <strong>삶의 교훈과 이치</strong>를 담고 있는 짧은 구절이에요. 예: <em>“돌다리도 두들겨 보고 건너라”</em></p>
+          </div>
+
+          <div class="concept-box">
+            <span class="concept-tag tag-grape">관용구란?</span>
+            <p style="margin: 0;">둘 이상의 낱말이 어울려 원래 뜻과는 전혀 다른 <strong>새로운 숨은 뜻</strong>으로 굳어져 쓰이는 표현이에요. 예: <em>“발이 넓다”</em>(아는 사람이 많다)</p>
+          </div>
+
+          <div class="concept-box">
+            <span class="concept-tag tag-positive">오답 노트 꿀팁</span>
+            <p style="margin: 0;">문제를 틀려도 걱정하지 마세요! 퀴즈가 끝나면 틀린 문제만 모아서 <strong>다시 도전</strong>할 수 있어요.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 1B. Active Quiz & Retry Round -->
+      <section id="student-quiz" class="is-hidden animate-in">
+        <div class="quiz-topbar">
+          <div class="student-badge-group">
+            <span class="pill-chip is-pink" id="quiz-student-badge">7번 김하늘</span>
+            <span class="pill-chip" id="quiz-set-badge">핵심 종합 퀴즈</span>
+            <span class="pill-chip is-retry is-hidden" id="quiz-retry-badge">오답 재도전 중</span>
+          </div>
+          <div class="student-badge-group">
+            <span class="pill-chip" id="quiz-score-badge">맞힌 문제: 0</span>
+            <button type="button" class="btn btn-quiet" onclick="exitQuizToEntry()" style="min-height: 44px;">
+              <span>나가기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <span class="progress-text" id="quiz-progress-text">1 / 15</span>
+        </div>
+
+        <div class="card card-lg card-pink question-card">
+          <div class="question-meta">
+            <span class="concept-tag tag-pink" id="q-type-tag">뜻 맞히기</span>
+            <span class="concept-tag tag-grape" id="q-source-tag">1~5회</span>
+          </div>
+
+          <h2 class="question-prompt" id="q-prompt">문제를 불러오는 중…</h2>
+          <div class="question-context is-hidden" id="q-context"></div>
+
+          <div class="options-grid" id="q-options"></div>
+
+          <div id="q-feedback" class="feedback-panel is-hidden" aria-live="polite">
+            <div class="feedback-head" id="fb-title"></div>
+            <p class="feedback-meaning" id="fb-meaning"></p>
+            <p class="feedback-example" id="fb-example"></p>
+            <div class="feedback-actions">
+              <button type="button" class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()">
+                <span>다음 문제로</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1C. Quiz Result & Wrong-Answer Notebook -->
+      <section id="student-result" class="is-hidden animate-in">
+        <div class="card card-lg card-pink" style="margin-bottom: var(--space-lg);">
+          <div class="result-hero">
+            <div>
+              <div class="student-badge-group" style="margin-bottom: var(--space-sm);">
+                <span class="pill-chip is-pink" id="res-student-badge">7번 김하늘</span>
+                <span class="pill-chip" id="res-set-badge">핵심 종합 퀴즈</span>
+                <span class="concept-tag tag-positive" id="res-rank-badge">문해력 박사</span>
+              </div>
+              <div class="score-display">
+                <span class="big-score" id="res-score-main">100점</span>
+                <span class="score-sub" id="res-score-detail">15문제 중 15문제 정답</span>
+              </div>
+              <p class="subtitle" id="res-retry-summary" style="margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary is-hidden" id="btn-retry-wrong" onclick="startRetryWrong()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span id="btn-retry-wrong-label">틀린 문제 다시 풀기</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="resetToEntry()">
+                <i data-lucide="user-plus" aria-hidden="true"></i>
+                <span>다른 세트 / 새 학생</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="wrong-notebook-section">
+          <h2 class="section-title" id="notebook-heading">오답 노트</h2>
+          <p class="section-sub" id="notebook-sub">틀린 표현의 뜻과 예시를 차근차근 복습하고 다시 도전해 보세요.</p>
+          <div class="card-grid card-wrapper" id="wrong-notebook-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: TEACHER DASHBOARD MODE -->
+    <main id="view-teacher" class="is-hidden animate-in">
+      <div class="teacher-toolbar">
+        <div>
+          <h2 class="section-title">교사 대시보드 — 학급 제출 현황</h2>
+          <p class="section-sub" style="margin-bottom: 0;">학생별 첫 점수, 오답 재도전 결과, 많이 틀린 속담·관용어를 한눈에 확인하세요.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-quiet" onclick="switchMode('qr')">
+            <i data-lucide="qr-code" aria-hidden="true"></i>
+            <span>학생 공유 QR</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-export-csv" onclick="exportCsv()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>CSV 내보내기</span>
+          </button>
+          <button type="button" class="btn btn-danger" id="btn-clear-submissions" onclick="clearSubmissionsInline(this)">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>기록 초기화</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">총 제출 건수</div>
+          <div class="kpi-value is-pink" id="kpi-total-count">0건</div>
+          <p class="kpi-caption" id="kpi-unique-students">참여 학생 0명</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">학급 평균 점수</div>
+          <div class="kpi-value" id="kpi-avg-score">--점</div>
+          <p class="kpi-caption" id="kpi-avg-retry">재도전 후 평균: --점</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">우수 성취 (80점 이상)</div>
+          <div class="kpi-value" id="kpi-high-count">0건</div>
+          <p class="kpi-caption" id="kpi-high-ratio">제출 대비 --%</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">가장 많이 틀린 표현</div>
+          <div class="kpi-value" id="kpi-top-missed" style="font-size: var(--subhead-size);">데이터 없음</div>
+          <p class="kpi-caption" id="kpi-top-missed-count">제출 기록이 쌓이면 표시됩니다</p>
+        </div>
+      </div>
+
+      <!-- Empty State (shown when 0 submissions) -->
+      <div id="teacher-empty" class="card card-grape empty-state">
+        <h3>아직 제출한 학생 기록이 없습니다</h3>
+        <p>학생이 ‘학생 퀴즈’ 화면에서 번호와 이름을 입력해 퀴즈를 완료하면, 점수와 오답 노트가 이곳에 실시간으로 기록됩니다.</p>
+        <button type="button" class="btn btn-primary" onclick="switchMode('student')">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>학생 퀴즈 화면으로 이동</span>
+        </button>
+      </div>
+
+      <!-- Populated Teacher Dashboard -->
+      <div id="teacher-populated" class="is-hidden">
+        <div class="dashboard-split">
+          <!-- Student Results Table -->
+          <div class="card card-pink">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">학생별 제출 결과</h3>
+            <p class="section-sub" style="margin-bottom: var(--space-md);">행의 ‘상세’ 버튼을 누르면 오른쪽 패널에서 틀린 문제를 바로 확인할 수 있어요.</p>
+
+            <div class="filter-bar">
+              <div class="field-group">
+                <label for="teacher-search" class="field-label">번호 또는 이름 검색</label>
+                <input type="text" id="teacher-search" class="pill-input" placeholder="예: 7 또는 김하늘" oninput="renderTeacherDashboard()">
+              </div>
+              <div class="field-group">
+                <label for="teacher-filter" class="field-label">상태 필터</label>
+                <select id="teacher-filter" class="pill-select" onchange="renderTeacherDashboard()">
+                  <option value="all">전체 기록</option>
+                  <option value="has-wrong">오답 있음</option>
+                  <option value="retried">재도전 완료</option>
+                  <option value="perfect">만점 학생</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="teacher-sort" class="field-label">정렬 기준</label>
+                <select id="teacher-sort" class="pill-select" onchange="renderTeacherDashboard()">
+                  <option value="latest">제출 최신순</option>
+                  <option value="no-asc">번호순</option>
+                  <option value="score-desc">점수 높은순</option>
+                  <option value="score-asc">점수 낮은순</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>번호</th>
+                    <th>이름</th>
+                    <th>퀴즈 세트</th>
+                    <th>첫 점수</th>
+                    <th>최종 점수</th>
+                    <th>오답</th>
+                    <th>제출 시각</th>
+                    <th>확인</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Adjacent Student Detail & Chart Column -->
+          <div style="display: grid; gap: var(--space-lg);">
+            <div class="card card-sky">
+              <h3 class="section-title" style="font-size: var(--subhead-size);">선택 학생 오답 상세</h3>
+              <div id="teacher-detail-panel">
+                <p class="subtitle">왼쪽 표에서 학생의 ‘상세’ 버튼을 선택하면 틀린 표현과 재도전 정복 여부가 여기에 표시됩니다.</p>
+              </div>
+            </div>
+
+            <div class="card card-grape">
+              <h3 class="section-title" style="font-size: var(--subhead-size);">자주 틀리는 표현 TOP 5</h3>
+              <p class="section-sub" style="margin-bottom: var(--space-sm);">학급에서 함께 다시 짚어보면 좋은 속담·관용구예요.</p>
+              <div id="teacher-missed-chart" class="chart-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: QR CODE SHARING -->
+    <main id="view-qr" class="is-hidden animate-in">
+      <div class="qr-layout" id="qr-layout-container">
+        <div class="card card-lg card-grape" id="qr-controls-card">
+          <h2 class="section-title">학생 공유용 QR 코드 만들기</h2>
+          <p class="section-sub">교실 전자칠판이나 화면에 QR 코드를 띄워 학생들이 태블릿이나 스마트폰으로 바로 접속할 수 있게 해 주세요.</p>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label for="qr-class-label" class="field-label">학급 안내 제목</label>
+            <input type="text" id="qr-class-label" class="pill-input" maxlength="40" oninput="updateQrSettings()">
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label for="qr-url-input" class="field-label">공유할 퀴즈 링크(URL) 또는 안내 주소</label>
+            <input type="text" id="qr-url-input" class="pill-input" maxlength="200" oninput="updateQrSettings()">
+          </div>
+
+          <div id="qr-warning" class="inline-message inline-info is-hidden"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="toggleProjectorMode()">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span>큰 화면(칠판) 모드</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadQrPng()">
+              <i data-lucide="image" aria-hidden="true"></i>
+              <span>QR 이미지(PNG) 저장</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="copyShareUrl(this)">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>주소 복사</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card card-lg qr-poster">
+          <span class="kicker" id="qr-poster-badge">우리 반 속담·관용구 복습 퀴즈</span>
+          <h2 class="section-title" style="margin-bottom: 0;">스마트폰·태블릿 카메라로 스캔하세요</h2>
+          <div class="qr-frame" id="qr-svg-container" aria-label="학생 공유용 QR 코드"></div>
+          <div class="qr-url-caption" id="qr-url-caption"></div>
+          <p class="subtitle" style="margin: 0;">입장 후 자신의 <strong>출석 번호와 이름</strong>을 입력하면 바로 시작됩니다.</p>
+          <button type="button" class="btn btn-quiet is-hidden" id="btn-exit-projector" onclick="toggleProjectorMode()">
+            <i data-lucide="minimize-2" aria-hidden="true"></i>
+            <span>설정 화면으로 돌아가기</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. CURATED QUIZ SETS & QUESTION BANK (Grounded in Notebook Sources)
+       ========================================================================= */
+    const QUIZ_SETS = [
+      {
+        id: `core15`,
+        title: `핵심 종합 퀴즈`,
+        meta: `15문제 · 전 범위 골고루`
+      },
+      {
+        id: `set1`,
+        title: `기초 탄탄 (1~20회)`,
+        meta: `12문제 · 속담과 관용어 기초`
+      },
+      {
+        id: `set2`,
+        title: `실력 쑥쑥 (21~40화)`,
+        meta: `12문제 · 영상 특집 포함`
+      },
+      {
+        id: `set3`,
+        title: `도전 왕 (41~50회)`,
+        meta: `10문제 · 심화 표현 정복`
+      },
+      {
+        id: `random10`,
+        title: `랜덤 복습 10`,
+        meta: `10문제 · 매번 새로운 조합`
+      }
+    ];
+
+    const QUESTION_BANK = [
+      // --- 1~5회 ---
+      {
+        id: `q1`,
+        set: `set1`,
+        inCore: true,
+        type: `situation`,
+        source: `1~5회`,
+        expression: `닭똥 같은 눈물`,
+        prompt: `빈칸에 들어갈 가장 알맞은 관용어는 무엇일까요?`,
+        context: `“아이는 아끼던 장난감을 잃어버리고 (          )을(를) 뚝뚝 흘렸다.”`,
+        options: [`닭똥 같은 눈물`, `게 눈 감추듯`, `깨가 쏟아지는`, `바가지 같은 눈물`],
+        answerIndex: 0,
+        meaning: `눈물 방울이 굵거나 크게 맺혔다가 뚝뚝 떨어지는 모습을 뜻해요.`,
+        example: `예시: 아이는 장난감을 잃어버리고 닭똥 같은 눈물을 흘렸다.`
+      },
+      {
+        id: `q2`,
+        set: `set1`,
+        inCore: false,
+        type: `meaning`,
+        source: `1~5회`,
+        expression: `굼벵이도 구르는 재주가 있다`,
+        prompt: `‘굼벵이도 구르는 재주가 있다’라는 속담의 알맞은 뜻은 무엇일까요?`,
+        context: ``,
+        options: [
+          `아무리 능력 없고 미련해 보이는 사람이라도 저마다 한 가지씩 특별한 재주가 있다`,
+          `운동을 열심히 하면 누구든지 체조 선수가 될 수 있다`,
+          `작은 벌레도 겨울잠을 자기 전에 땅을 깊이 판다`,
+          `혼자서는 아무 일도 할 수 없으니 늘 친구와 함께 해야 한다`
+        ],
+        answerIndex: 0,
+        meaning: `아무리 능력 없고 미련해 보이는 사람이라도 저마다 한 가지씩은 특별한 재주나 능력을 가지고 있다는 뜻이에요.`,
+        example: `예시: 지금은 잘하는 게 없는 것 같지만, 굼벵이도 구르는 재주가 있다는데 너도 분명 너만의 강점을 찾을 수 있을 거야.`
+      },
+      {
+        id: `q3`,
+        set: `set1`,
+        inCore: true,
+        type: `situation`,
+        source: `1~5회`,
+        expression: `배보다 배꼽이 더 크다`,
+        prompt: `다음 상황에 딱 어울리는 속담은 무엇일까요?`,
+        context: `인터넷에서 5,000원짜리 필통을 사려고 하는데, 배송비가 6,000원이나 나와서 깜짝 놀랐어요.`,
+        options: [
+          `배보다 배꼽이 더 크다`,
+          `꿩 먹고 알 먹고`,
+          `개똥도 약에 쓰려면 없다`,
+          `고래 싸움에 새우 등 터진다`
+        ],
+        answerIndex: 0,
+        meaning: `본래의 것보다 곁다리가 되는 것이 더 크거나 많을 때 쓰는 속담이에요.`,
+        example: `예시: 오천 원짜리 필통을 사려는데 배송비가 육천 원이네. 진짜 배보다 배꼽이 더 크다.`
+      },
+      {
+        id: `q4`,
+        set: `set1`,
+        inCore: false,
+        type: `situation`,
+        source: `1~5회`,
+        expression: `호떡집에 불난 것 같다`,
+        prompt: `선생님이 잠시 자리를 비우자 교실이 아주 시끄러워졌을 때 쓰기 알맞은 속담은?`,
+        context: `교실에 여러 명이 떼 지어 모여 와글와글 떠들며 야단법석을 떠는 모습이에요.`,
+        options: [
+          `호떡집에 불난 것 같다`,
+          `등잔 밑이 어둡다`,
+          `수박 겉 핥기 같다`,
+          `그림의 떡 같다`
+        ],
+        answerIndex: 0,
+        meaning: `사람들이 한곳에 떼 지어 모여 몹시 시끄럽게 떠들고 야단법석을 떠는 모습을 비유해요.`,
+        example: `예시: 선생님이 잠시 자리를 비우자마자 교실이 호떡집에 불난 것처럼 시끄러워졌다.`
+      },
+      {
+        id: `q5`,
+        set: `set1`,
+        inCore: true,
+        type: `meaning`,
+        source: `1~5회`,
+        expression: `까마귀 날자 배 떨어진다 (오비이락)`,
+        prompt: `‘까마귀 날자 배 떨어진다’는 언제 사용하는 속담일까요?`,
+        context: `동생이 간식을 먹으려고 주방에 갔을 때 마침 고양이가 접시를 깨뜨려서 동생이 오해를 받았어요.`,
+        options: [
+          `아무 관계없이 한 일이 우연히 다른 일과 때가 같아 의심을 받게 될 때`,
+          `맛있는 과일을 먹으려면 부지런히 나무를 가꾸어야 할 때`,
+          `나쁜 행동을 하면 반드시 벌을 받게 된다고 경고할 때`,
+          `높이 날아오르는 새처럼 큰 꿈을 품어야 할 때`
+        ],
+        answerIndex: 0,
+        meaning: `아무런 관계도 없이 한 일이 교묘하게 다른 일과 때가 같아서 마치 무슨 관계가 있는 것처럼 의심을 받게 됨을 뜻해요.`,
+        example: `예시: 까마귀 날자 배 떨어진다더니 동생이 엄마에게 괜히 혼이 났다.`
+      },
+
+      // --- 6~10회 ---
+      {
+        id: `q6`,
+        set: `set1`,
+        inCore: false,
+        type: `blank`,
+        source: `6~10회`,
+        expression: `고래 싸움에 새우 등 터진다`,
+        prompt: `괄호 안에 들어갈 알맞은 말은 무엇일까요?`,
+        context: `“고래 싸움에 (       ) 등 터진다.” — 강한 자들끼리 싸우는 사이에 약한 자가 중간에서 피해를 입는다는 뜻`,
+        options: [`새우`, `거북`, `고등어`, `개구리`],
+        answerIndex: 0,
+        meaning: `강한 자들끼리 싸우는 사이에 아무 상관도 없는 약한 자가 중간에서 피해를 입는다는 뜻이에요.`,
+        example: `예시: 부모님이 다투시는 바람에 분위기가 험악해져서 용돈을 받지 못했다. 그야말로 고래 싸움에 새우 등 터진 꼴이다.`
+      },
+      {
+        id: `q7`,
+        set: `set1`,
+        inCore: false,
+        type: `meaning`,
+        source: `6~10회`,
+        expression: `깨가 쏟아지다`,
+        prompt: `‘오랜만에 친구들을 만나 수다를 떨었더니 깨가 쏟아졌다’에서 ‘깨가 쏟아지다’의 뜻은?`,
+        context: ``,
+        options: [
+          `둘 이상의 사람이 오붓하거나 아기자기하여 아주 재미있고 즐거워 보임`,
+          `음식을 만들다가 실수로 양념을 바닥에 모두 흘려 버림`,
+          `작은 일에도 금방 화를 내며 크게 다투는 모습`,
+          `약속 시간보다 늦어서 허둥지둥 뛰어가는 모습`
+        ],
+        answerIndex: 0,
+        meaning: `둘 이상의 사람이 오붓하거나 몹시 아기자기하여 재미가 있어 보일 때 쓰는 말이에요.`,
+        example: `예시: 오랜만에 친구들을 만나 밤새 수다를 떨었더니 아주 깨가 쏟아지게 재미있었다.`
+      },
+      {
+        id: `q8`,
+        set: `set1`,
+        inCore: false,
+        type: `situation`,
+        source: `6~10회`,
+        expression: `개똥도 약에 쓰려면 없다`,
+        prompt: `다음 상황에 어울리는 속담은 무엇일까요?`,
+        context: `방바닥에 맨날 굴러다니던 지우개인데, 막상 숙제하려고 찾으니 하나도 보이지 않아요!`,
+        options: [
+          `개똥도 약에 쓰려면 없다`,
+          `호랑이도 제 말 하면 온다`,
+          `그림의 떡`,
+          `누워서 침 뱉기`
+        ],
+        answerIndex: 0,
+        meaning: `평소에 흔하던 것도 막상 급하게 구하려고 보면 없을 때 쓰는 말이에요.`,
+        example: `예시: 맨날 굴러다니던 지우개인데 숙제하려고 찾으니 ‘개똥도 약에 쓰려면 없다’고 하나도 안 보였어.`
+      },
+      {
+        id: `q9`,
+        set: `set1`,
+        inCore: true,
+        type: `situation`,
+        source: `6~10회`,
+        expression: `꿩 먹고 알 먹고`,
+        prompt: `방 청소를 했는데 방도 깨끗해지고, 침대 밑에서 잃어버렸던 만 원짜리 지폐도 찾았어요! 이럴 때 쓰는 말은?`,
+        context: `한 가지 일을 해서 동시에 두 가지 이익을 얻었을 때 사용해요.`,
+        options: [
+          `꿩 먹고 알 먹고`,
+          `배보다 배꼽이 더 크다`,
+          `고양이 목에 방울 달기`,
+          `소 잃고 외양간 고친다`
+        ],
+        answerIndex: 0,
+        meaning: `한 가지 일을 해서 동시에 두 가지 이익을 얻는다는 뜻이에요.`,
+        example: `예시: 독후감을 열심히 써서 선생님께 칭찬도 받고 글짓기 상까지 받았어. 진짜 꿩 먹고 알 먹었지!`
+      },
+
+      // --- 11~15회 ---
+      {
+        id: `q10`,
+        set: `set1`,
+        inCore: false,
+        type: `meaning`,
+        source: `11~15회`,
+        expression: `고양이 목에 방울 달기`,
+        prompt: `‘고양이 목에 방울 달기’라는 속담은 어떤 상황을 가리킬까요?`,
+        context: ``,
+        options: [
+          `실행에 옮기지 못할 일을 두고 말로만 의논하며 시간만 보낼 때`,
+          `반려동물을 깨끗하게 씻기고 예쁘게 꾸며 줄 때`,
+          `위험한 일을 용기 있게 가장 먼저 앞장서서 해낼 때`,
+          `친구에게 몰래 깜짝 선물을 준비할 때`
+        ],
+        answerIndex: 0,
+        meaning: `실행에 옮기지 못할 일을 두고 의논만 한다는 뜻이에요.`,
+        example: `예시: 실행에 옮기지 못할 일을 두고 시간 낭비만 하다니… 고양이 목에 방울 달기네.`
+      },
+      {
+        id: `q11`,
+        set: `set1`,
+        inCore: true,
+        type: `situation`,
+        source: `11~15회`,
+        expression: `호랑이도 제 말 하면 온다`,
+        prompt: `친구 준호 이야기를 하고 있는데, 마침 준호가 교실 뒷문을 열고 들어왔어요! 딱 맞는 속담은?`,
+        context: ``,
+        options: [
+          `호랑이도 제 말 하면 온다`,
+          `낮말은 새가 듣고 밤말은 쥐가 듣는다`,
+          `등잔 밑이 어둡다`,
+          `원수는 외나무다리에서 만난다`
+        ],
+        answerIndex: 0,
+        meaning: `어느 곳에서나 그 자리에 없다고 남을 흉보면 안 된다는 뜻으로, 다른 사람 이야기를 하는 중 그 사람이 나타날 때 써요.`,
+        example: `예시: 호랑이도 제 말 하면 온다더니 준호가 슬그머니 뒷문을 열고 교실로 들어왔다.`
+      },
+      {
+        id: `q12`,
+        set: `set1`,
+        inCore: false,
+        type: `ox`,
+        source: `11~15회`,
+        expression: `귀에 못이 박히다`,
+        prompt: `OX 퀴즈! ‘귀에 못이 박히다’에서 ‘못’은 망치로 박는 쇠못을 의미한다.`,
+        context: `예시 문장: “숙제부터 하라는 말을 귀에 못이 박히게 들었다.”`,
+        options: [`O (맞아요)`, `X (아니에요)`],
+        answerIndex: 1,
+        meaning: `같은 말을 여러 번 들을 때 쓰는 표현이에요. 여기서 ‘못’은 쇠못이 아니라 단단한 ‘굳은살’을 의미해요!`,
+        example: `예시: 공부하라는 소리를 귀에 못이 박히게 들었어.`
+      },
+
+      // --- 16~20회 ---
+      {
+        id: `q13`,
+        set: `set1`,
+        inCore: true,
+        type: `meaning`,
+        source: `16~20회`,
+        expression: `원숭이도 나무에서 떨어진다`,
+        prompt: `‘원숭이도 나무에서 떨어진다’는 속담의 뜻으로 알맞은 것은 무엇일까요?`,
+        context: ``,
+        options: [
+          `익숙하게 잘하는 사람도 가끔 실수할 때가 있다`,
+          `높은 곳에 올라가면 누구든지 무서움을 느낀다`,
+          `힘든 일은 포기하고 쉬운 일만 골라서 해야 한다`,
+          `한 번 실패하면 다시는 성공할 수 없다`
+        ],
+        answerIndex: 0,
+        meaning: `익숙하게 잘하는 사람도 가끔 실수할 때가 있다는 뜻으로, 자만하지 말라고 하거나 실수한 사람을 위로할 때 써요.`,
+        example: `예시: 원숭이도 나무에서 떨어진다잖아. 다음 경기에서 만회하면 돼.`
+      },
+      {
+        id: `q14`,
+        set: `set1`,
+        inCore: false,
+        type: `situation`,
+        source: `16~20회`,
+        expression: `소 잃고 외양간 고친다`,
+        prompt: `고장 난 자전거를 진작 고치지 않고 그냥 타다가 넘어져 다친 뒤에야 고쳤어요. 이 상황에 어울리는 속담은?`,
+        context: ``,
+        options: [
+          `소 잃고 외양간 고친다`,
+          `돌다리도 두들겨 보고 건너라`,
+          `공든 탑이 무너지랴`,
+          `백지장도 맞들면 낫다`
+        ],
+        answerIndex: 0,
+        meaning: `일이 잘못된 뒤에는 손을 써도 소용이 없다는 뜻이에요.`,
+        example: `예시: 고장 난 자전거를 타다가 다치고 말았네. 진작 고쳐서 탔어야 하는데, 소 잃고 외양간 고친 격이지.`
+      },
+      {
+        id: `q15`,
+        set: `set1`,
+        inCore: false,
+        type: `meaning`,
+        source: `16~20회`,
+        expression: `발 벗고 나서다`,
+        prompt: `‘남을 돕는 일에 늘 발 벗고 나서는 네가 정말 멋져’에서 ‘발 벗고 나서다’의 뜻은?`,
+        context: ``,
+        options: [
+          `어떤 일에 주저하지 않고 적극적으로 행동하거나 누군가를 돕다`,
+          `신발을 잃어버려서 맨발로 집까지 걸어가다`,
+          `다른 사람에게 부탁을 받고도 귀찮아서 미루다`,
+          `힘든 일을 피하고 몰래 뒤로 숨다`
+        ],
+        answerIndex: 0,
+        meaning: `어떤 일에 주저하지 않고 적극적으로 행동하거나 누군가를 도울 때 쓰는 말이에요.`,
+        example: `예시: 남을 돕는 일에 늘 발 벗고 나서는 네가 정말 멋져.`
+      },
+      {
+        id: `q16`,
+        set: `set1`,
+        inCore: false,
+        type: `meaning`,
+        source: `16~20회`,
+        expression: `간에 붙었다 쓸개에 붙었다 한다`,
+        prompt: `‘간에 붙었다 쓸개에 붙었다 한다’는 어떤 사람을 빗댄 말일까요?`,
+        context: `청팀이 이기면 청팀을 응원했다가, 백팀이 역전하니 바로 백팀을 응원하는 모습이에요.`,
+        options: [
+          `줏대 없이 자기에게 조금이라도 이익이 되면 이 편 저 편에 붙는 사람`,
+          `건강 관리를 위해 음식을 골고루 잘 챙겨 먹는 사람`,
+          `어떤 상황에서도 약속을 끝까지 지키는 믿음직한 사람`,
+          `운동 경기를 할 때 규칙을 꼼꼼히 잘 지키는 사람`
+        ],
+        answerIndex: 0,
+        meaning: `지조나 줏대 없이 자기에게 조금이라도 이익이 되면 이 편에 붙었다 저 편에 붙었다 하는 것을 빗댄 말이에요.`,
+        example: `예시: 청팀이 이기면 청팀, 백팀이 역전하면 백팀을 응원하다니 간에 붙었다 쓸개에 붙었다 하는 꼴이지.`
+      },
+
+      // --- 21~25회 ---
+      {
+        id: `q17`,
+        set: `set2`,
+        inCore: true,
+        type: `blank`,
+        source: `21~25회`,
+        expression: `낮말은 새가 듣고 밤말은 쥐가 듣는다`,
+        prompt: `언제 어디서나 말을 조심하라는 속담을 완성해 보세요.`,
+        context: `“낮말은 (     )가 듣고 밤말은 (     )가 듣는다.”`,
+        options: [`새 / 쥐`, `까마귀 / 고양이`, `호랑이 / 토끼`, `개구리 / 지렁이`],
+        answerIndex: 0,
+        meaning: `아무도 듣지 않는 것 같아도 언제 어디서나 말을 조심하라는 뜻이에요.`,
+        example: `예시: 낮말은 새가 듣고 밤말은 쥐가 듣는다고 했으니, 다른 사람을 흉보는 말은 하지 않는 게 좋아.`
+      },
+      {
+        id: `q18`,
+        set: `set2`,
+        inCore: false,
+        type: `meaning`,
+        source: `21~25회`,
+        expression: `수박 겉 핥기`,
+        prompt: `‘수박 겉 핥기’의 뜻으로 가장 알맞은 것은 무엇일까요?`,
+        context: ``,
+        options: [
+          `내용도 잘 모르면서 겉만 슬쩍 보고 넘기며 대충대충 하는 모습`,
+          `여름에 시원한 과일을 아주 맛있게 먹는 모습`,
+          `어려운 문제를 끝까지 깊이 파고들어 해결하는 모습`,
+          `물건을 고를 때 여러 가게를 비교하며 꼼꼼히 살피는 모습`
+        ],
+        answerIndex: 0,
+        meaning: `사물의 내용도 잘 모르면서 겉만 슬쩍 보고 넘긴다는 뜻으로, 어떤 일을 대충대충 하거나 하는 시늉만 할 때 써요.`,
+        example: `예시: 수박 겉 핥기처럼 하지 말고 꼼꼼히 공부하는 습관을 길러야 해.`
+      },
+      {
+        id: `q19`,
+        set: `set2`,
+        inCore: true,
+        type: `situation`,
+        source: `21~25회`,
+        expression: `등잔 밑이 어둡다`,
+        prompt: `한참 동안 지우개를 찾았는데 바로 내 책상 앞 필통 옆에 놓여 있었어요! 이럴 때 쓰는 속담은?`,
+        context: ``,
+        options: [
+          `등잔 밑이 어둡다`,
+          `세 살 버릇 여든까지 간다`,
+          `그림의 떡`,
+          `물 만난 고기`
+        ],
+        answerIndex: 0,
+        meaning: `가까이 있는 것을 오히려 더 알기 어렵거나 찾지 못할 때 쓰는 속담이에요.`,
+        example: `예시: 등잔 밑이 어둡다더니 이렇게 가까이 있는 줄 모르고 한참을 찾았네.`
+      },
+      {
+        id: `q20`,
+        set: `set2`,
+        inCore: false,
+        type: `ox`,
+        source: `21~25회`,
+        expression: `세 살 버릇 여든까지 간다`,
+        prompt: `OX 퀴즈! ‘세 살 버릇 여든까지 간다’는 어릴 때의 버릇이 나이 들어서도 고치기 힘들다는 뜻이다.`,
+        context: `예시 문장: “손톱을 물어뜯는 나쁜 버릇은 고치는 게 좋아.”`,
+        options: [`O (맞아요)`, `X (아니에요)`],
+        answerIndex: 0,
+        meaning: `맞아요! 어릴 때 몸에 밴 버릇은 나이 들어서도 쉽게 고쳐지지 않으니 좋은 버릇을 기르는 것이 중요하다는 뜻이에요.`,
+        example: `예시: 세 살 버릇 여든까지 간다잖아. 손톱을 물어뜯는 나쁜 버릇은 고치는 게 좋아.`
+      },
+
+      // --- 26~30회 ---
+      {
+        id: `q21`,
+        set: `set2`,
+        inCore: false,
+        type: `situation`,
+        source: `26~30회`,
+        expression: `간이 콩알만 해지다`,
+        prompt: `귀신의 집에서 갑자기 귀신을 마주칠까 봐 몹시 무서워졌을 때 쓰는 관용어는?`,
+        context: ``,
+        options: [
+          `간이 콩알만 해지다`,
+          `눈에 넣어도 아프지 않다`,
+          `손이 빠르다`,
+          `무릎을 치다`
+        ],
+        answerIndex: 0,
+        meaning: `겁이 나서 몹시 두려워지거나 무서워진다는 뜻이에요.`,
+        example: `예시: 귀신의 집에서 귀신을 마주칠까 봐 간이 콩알만 해졌어.`
+      },
+      {
+        id: `q22`,
+        set: `set2`,
+        inCore: true,
+        type: `meaning`,
+        source: `26~30회`,
+        expression: `백지장도 맞들면 낫다`,
+        prompt: `‘백지장도 맞들면 낫다’가 전해 주는 교훈으로 알맞은 것은?`,
+        context: ``,
+        options: [
+          `아무리 쉬운 일이라도 여럿이 힘을 합치면 더 쉽고 즐겁게 할 수 있다`,
+          `종이를 아껴 써야 나무와 숲을 보호할 수 있다`,
+          `중요한 일은 남에게 맡기지 말고 혼자 비밀로 처리해야 한다`,
+          `무거운 물건은 힘이 센 사람 한 명에게 맡기는 것이 좋다`
+        ],
+        answerIndex: 0,
+        meaning: `아무리 쉬운 일이라도 여럿이 힘을 합치면 더 쉽고 즐겁게 할 수 있다는 협동의 교훈을 담은 속담이에요.`,
+        example: `예시: 백지장도 맞들면 낫다고 하잖아. 우리 같이 들자.`
+      },
+      {
+        id: `q23`,
+        set: `set2`,
+        inCore: false,
+        type: `situation`,
+        source: `26~30회`,
+        expression: `바가지를 쓰다`,
+        prompt: `축제에서 파는 음식 가격이 평소보다 3배나 비싸서 억울한 기분이 들었을 때 쓰는 관용어는?`,
+        context: ``,
+        options: [
+          `바가지를 쓰다`,
+          `꼬리를 내리다`,
+          `발이 넓다`,
+          `한배를 타다`
+        ],
+        answerIndex: 0,
+        meaning: `어떤 물건이나 요금을 실제 가격보다 더 비싸게 내고 억울한 기분이 들 때 쓰는 말이에요.`,
+        example: `예시: 축제에서 파는 음식 가격이 평소보다 3배나 비싸서 완전히 바가지를 쓰고 왔다.`
+      },
+      {
+        id: `q24`,
+        set: `set2`,
+        inCore: true,
+        type: `situation`,
+        source: `26~30회`,
+        expression: `개구리 올챙이 적 생각 못 한다`,
+        prompt: `줄넘기를 조금 잘하게 되었다고 친구들을 놀리는 친구에게 들려주기 알맞은 속담은?`,
+        context: `“너도 얼마 전까지는 10번도 겨우 넘었잖아!”`,
+        options: [
+          `개구리 올챙이 적 생각 못 한다`,
+          `지렁이도 밟으면 꿈틀한다`,
+          `미운 아이 떡 하나 더 준다`,
+          `하나를 보면 열을 안다`
+        ],
+        answerIndex: 0,
+        meaning: `형편이나 상황이 조금 나아졌다고 지난날을 까맣게 잊고 으스댄다는 뜻이에요.`,
+        example: `예시: 줄넘기 좀 잘하게 됐다고 친구들을 놀리다니, 개구리 올챙이 적 생각 못 한다더니 딱 그 꼴이네.`
+      },
+
+      // --- 31~35회 ---
+      {
+        id: `q25`,
+        set: `set2`,
+        inCore: true,
+        type: `meaning`,
+        source: `31~35회`,
+        expression: `무릎을 치다`,
+        prompt: `‘좋은 생각이 떠올라서 무릎을 탁 쳤다’에서 ‘무릎을 치다’의 뜻은?`,
+        context: ``,
+        options: [
+          `갑자기 좋은 생각이 떠오르거나 몰랐던 사실을 깨달았을 때`,
+          `달리기 시합 중에 넘어져서 다리를 다쳤을 때`,
+          `친구의 장난 때문에 화가 나서 참지 못할 때`,
+          `오래 앉아 있어서 다리가 저려 올 때`
+        ],
+        answerIndex: 0,
+        meaning: `갑자기 좋은 생각이 떠오르거나 몰랐던 사실을 깨달았을 때 쓰는 관용어예요.`,
+        example: `예시: 좋은 생각이 떠올라서 무릎을 탁 쳤다.`
+      },
+      {
+        id: `q26`,
+        set: `set2`,
+        inCore: false,
+        type: `meaning`,
+        source: `31~35회`,
+        expression: `공든 탑이 무너지랴`,
+        prompt: `‘공든 탑이 무너지랴’라는 속담과 가장 잘 어울리는 상황은?`,
+        context: ``,
+        options: [
+          `매일 빠짐없이 정성을 다해 연습한 끝에 좋은 결과를 얻었다`,
+          `서둘러 대충 만든 블록 성이 금방 쓰러져 버렸다`,
+          `다른 친구의 작품을 부러워하며 따라 만들었다`,
+          `운이 좋아서 아무 노력도 하지 않고 상을 받았다`
+        ],
+        answerIndex: 0,
+        meaning: `정성을 다하여 힘써서 한 일은 헛되이 무너지지 않고 반드시 좋은 결과를 얻는다는 뜻이에요.`,
+        example: `예시: 역시 공든 탑은 무너지지 않는다니까. 매일 노력한 보람이 있네.`
+      },
+      {
+        id: `q27`,
+        set: `set2`,
+        inCore: false,
+        type: `situation`,
+        source: `31~35회`,
+        expression: `미운 아이 떡 하나 더 준다`,
+        prompt: `장난꾸러기 짝꿍에게 먼저 예쁜 연필을 빌려주었더니 고마워하며 사이가 좋아졌어요. 딱 맞는 속담은?`,
+        context: ``,
+        options: [
+          `미운 아이 떡 하나 더 준다`,
+          `누워서 침 뱉기`,
+          `사공이 많으면 배가 산으로 간다`,
+          `닭 잡아먹고 오리 발 내놓기`
+        ],
+        answerIndex: 0,
+        meaning: `미운 사람일수록 더 친절하게 대하고 좋은 것을 주어야 감정이 나빠지지 않고 관계가 좋아진다는 뜻이에요.`,
+        example: `예시: 미운 아이 떡 하나 더 준다는 마음으로 새로 산 연필을 빌려줬더니 짝꿍이 앞으로 안 괴롭히겠다고 약속했어!`
+      },
+
+      // --- 36~40화 영상 ---
+      {
+        id: `q28`,
+        set: `set2`,
+        inCore: true,
+        type: `blank`,
+        source: `36~40화 영상`,
+        expression: `낫 놓고 기역 자도 모른다`,
+        prompt: `모양이 90도로 굽어 ‘ㄱ’처럼 생긴 농기구에서 나온 속담을 완성하세요.`,
+        context: `“(     ) 놓고 기역 자도 모른다.” — 매일 보는 물건을 보고도 글자를 모를 만큼 아는 것이 없다는 뜻`,
+        options: [`낫`, `호미`, `도끼`, `삽`],
+        answerIndex: 0,
+        meaning: `90도로 굽어 ‘ㄱ’ 자처럼 생긴 낫을 옆에 놓고도 기역 자조차 모를 만큼 배움이 부족하고 아는 것이 없을 때 쓰는 속담이에요.`,
+        example: `예시: 낫 놓고 기역 자도 모르는 사람이 되지 않으려면 끊임없이 배우려는 자세가 필요해.`
+      },
+      {
+        id: `q29`,
+        set: `set2`,
+        inCore: true,
+        type: `situation`,
+        source: `36~40화 영상`,
+        expression: `물 만난 고기`,
+        prompt: `동네에서 공차기만 하던 친구가 넓은 운동장에 나와 멋지게 축구를 하며 맹활약할 때 어울리는 관용어는?`,
+        context: `“우와, 넓은 운동장에 오니까 (          )처럼 뛰어다니는구나!”`,
+        options: [`물 만난 고기`, `그림의 떡`, `눈에 넣어도 아프지 않은`, `간이 콩알만 해진`],
+        answerIndex: 0,
+        meaning: `물 밖에 나와 힘들어하던 물고기가 물을 만난 것처럼, 어려운 형편에서 벗어나 크게 활약할 좋은 상황을 만났다는 뜻이에요.`,
+        example: `예시: 넓은 운동장에 오니까 물 만난 고기처럼 뛰어다니는구나!`
+      },
+      {
+        id: `q30`,
+        set: `set2`,
+        inCore: true,
+        type: `meaning`,
+        source: `36~40화 영상`,
+        expression: `돌다리도 두들겨 보고 건너라`,
+        prompt: `‘돌다리도 두들겨 보고 건너라’는 어떤 습관을 기르라고 알려 주는 속담일까요?`,
+        context: `수학 문제를 풀 때 잘 아는 문제라도 방심해서 틀리지 않도록 조심해야 해요.`,
+        options: [
+          `잘 아는 일이라도 틈이 생길 수 있으니 세심하게 확인하고 신중히 살피는 습관`,
+          `튼튼해 보이는 다리는 확인하지 않고 빠르게 뛰어 건너는 습관`,
+          `어려운 문제만 풀고 쉬운 문제는 건너뛰는 습관`,
+          `새로운 일에는 겁이 나니 아예 도전하지 않는 습관`
+        ],
+        answerIndex: 0,
+        meaning: `단단한 돌다리도 물살에 갈라진 틈이 생길 수 있듯, 잘 아는 일이라도 세심하게 주의하라는 뜻이에요.`,
+        example: `예시: 돌다리도 두들겨 보고 건너라고 했으니까 문제를 다 풀고 나서 꼭 다시 확인하는 습관을 가져야겠다.`
+      },
+      {
+        id: `q31`,
+        set: `set2`,
+        inCore: false,
+        type: `meaning`,
+        source: `36~40화 영상`,
+        expression: `원수는 외나무다리에서 만난다`,
+        prompt: `달리기 1등과 2등을 다투던 라이벌 친구와 최종 결승에서 딱 만났을 때 쓸 수 있는 속담과 그 뜻은?`,
+        context: ``,
+        options: [
+          `원수는 외나무다리에서 만난다 — 마주치고 싶지 않은 사람이나 라이벌을 피할 수 없는 곳에서 만남`,
+          `한배를 타다 — 서로 힘을 합쳐 같은 목표를 향해 나아감`,
+          `백지장도 맞들면 낫다 — 혼자보다 둘이 함께 일할 때 더 쉬움`,
+          `손이 빠르다 — 일을 빠르게 처리하고 마무리를 잘 지음`
+        ],
+        answerIndex: 0,
+        meaning: `한 사람만 겨우 건너는 좁은 외나무다리처럼, 사이가 좋지 않아 마주치고 싶지 않은 사람은 피할 수 없는 곳에서 꼭 만나게 된다는 뜻이에요.`,
+        example: `예시: 원수는 외나무다리에서 만난다더니 좋아, 정정당당하게 겨뤄 보자!`
+      },
+      {
+        id: `q32`,
+        set: `set2`,
+        inCore: true,
+        type: `situation`,
+        source: `36~40화 영상`,
+        expression: `손에 땀을 쥐다`,
+        prompt: `쇼트트랙 결승전이나 서커스의 아슬아슬한 줄타기 장면을 보며 마음이 조마조마할 때 쓰는 관용어는?`,
+        context: ``,
+        options: [
+          `손에 땀을 쥐다`,
+          `발이 넓다`,
+          `손이 빠르다`,
+          `얼굴이 두껍다`
+        ],
+        answerIndex: 0,
+        meaning: `아슬아슬하여 마음이 조마조마하고 아주 애가 타는 상황을 표현한 말이에요.`,
+        example: `예시: 아슬아슬하게 줄타는 곡예사를 보니 나도 모르게 손에 땀을 쥐게 되는구나.`
+      },
+
+      // --- 41~45회 ---
+      {
+        id: `q33`,
+        set: `set3`,
+        inCore: false,
+        type: `blank`,
+        source: `41~45회`,
+        expression: `구름 같이 모여들다`,
+        prompt: `많은 사람들이 한꺼번에 모여드는 모습을 비유한 관용어를 완성해 보세요.`,
+        context: `“유명한 배우를 보러 동네 사람들이 (       ) 같이 모여들었다.”`,
+        options: [`구름`, `별빛`, `바람`, `빗방울`],
+        answerIndex: 0,
+        meaning: `수증기가 모여 만들어진 커다란 구름의 모습처럼 많은 사람들이 한꺼번에 모여들 때 쓰는 말이에요.`,
+        example: `예시: 유명한 배우를 보러 동네 사람들이 구름 같이 모여들었다.`
+      },
+      {
+        id: `q34`,
+        set: `set3`,
+        inCore: true,
+        type: `situation`,
+        source: `41~45회`,
+        expression: `닭 잡아먹고 오리 발 내놓기`,
+        prompt: `분명히 자기가 잘못을 저질러 놓고, 말도 안 되는 엉뚱한 핑계를 대며 속이려 할 때 쓰는 속담은?`,
+        context: ``,
+        options: [
+          `닭 잡아먹고 오리 발 내놓기`,
+          `꿩 먹고 알 먹고`,
+          `고양이 목에 방울 달기`,
+          `공든 탑이 무너지랴`
+        ],
+        answerIndex: 0,
+        meaning: `옳지 못한 일을 저질러 놓고 엉뚱한 수작으로 속여 넘기려 할 때(황당한 핑계를 댈 때) 쓰는 속담이에요.`,
+        example: `예시: 정말 뻔뻔하다. 닭 잡아먹고 오리 발 내놓는 격이네.`
+      },
+      {
+        id: `q35`,
+        set: `set3`,
+        inCore: false,
+        type: `meaning`,
+        source: `41~45회`,
+        expression: `꼬리를 내리다`,
+        prompt: `‘누나가 화를 내기 전에 잠시 꼬리를 내리고 얌전히 있어야겠다’에서 ‘꼬리를 내리다’의 뜻은?`,
+        context: ``,
+        options: [
+          `상대편에게 기세가 꺾여 물러서거나 움츠러들다`,
+          `자신의 주장을 끝까지 고집하며 큰소리를 치다`,
+          `신나는 일이 생겨서 팔짝팔짝 뛰며 기뻐하다`,
+          `친구를 돕기 위해 가장 먼저 나서서 일하다`
+        ],
+        answerIndex: 0,
+        meaning: `상대편에게 기세가 꺾여 물러서거나 움츠러들 때 쓰는 관용어예요.`,
+        example: `예시: 누나가 화를 내기 전에 잠시 꼬리를 내리고 얌전히 있어야겠다.`
+      },
+      {
+        id: `q36`,
+        set: `set3`,
+        inCore: false,
+        type: `meaning`,
+        source: `41~45회`,
+        expression: `발이 넓다`,
+        prompt: `‘우리 엄마는 발이 넓다’라는 말의 진짜 의미는 무엇일까요?`,
+        context: ``,
+        options: [
+          `아는 사람이 많고 다양한 활동을 하며 사교적이다`,
+          `발 크기가 커서 큰 신발을 신어야 한다`,
+          `하루에 만 보 이상 빠르게 걸어 다닌다`,
+          `집 밖으로 나가지 않고 조용히 책을 읽는다`
+        ],
+        answerIndex: 0,
+        meaning: `아는 사람이 많고 다양한 활동을 하는 사람을 이르는 관용어예요.`,
+        example: `예시: 우리 엄마는 발이 넓다. 동네에서 모르는 사람이 없을 정도로 사교적이고 활동적이다.`
+      },
+      {
+        id: `q37`,
+        set: `set3`,
+        inCore: false,
+        type: `ox`,
+        source: `41~45회`,
+        expression: `하나를 보면 열을 안다`,
+        prompt: `OX 퀴즈! ‘하나를 보면 열을 안다’는 일부만 보고도 전체를 알 만큼 아주 영특하고 재주가 뛰어난 사람을 가리킨다.`,
+        context: `예시 문장: “너는 하나를 보고도 열을 아는구나! 정말 똑똑하다.”`,
+        options: [`O (맞아요)`, `X (아니에요)`],
+        answerIndex: 0,
+        meaning: `맞아요! 일부만 보고도 전체를 미루어 알 수 있을 만큼 아주 영특하고 재주가 뛰어난 사람을 가리킬 때 쓰는 속담이에요.`,
+        example: `예시: 너는 하나를 보고도 열을 아는구나! 정말 똑똑하다.`
+      },
+
+      // --- 46~50회 ---
+      {
+        id: `q38`,
+        set: `set3`,
+        inCore: false,
+        type: `meaning`,
+        source: `46~50회`,
+        expression: `얼굴이 두껍다`,
+        prompt: `‘얼굴이 두껍다’는 어떤 사람에게 쓰는 관용어일까요?`,
+        context: ``,
+        options: [
+          `자신의 잘못을 남의 탓으로 돌리고 부끄러워할 줄 모르는 사람`,
+          `추운 겨울에도 얼굴이 시리지 않고 건강한 사람`,
+          `다른 사람 앞에서 수줍음이 많아 쉽게 부끄러워하는 사람`,
+          `화장을 두껍게 하고 무대에 올라가는 배우`
+        ],
+        answerIndex: 0,
+        meaning: `자신의 잘못을 늘 남의 탓으로 돌리고 그것에 대해 부끄러워할 줄 모르는 사람을 일컫는 말이에요.`,
+        example: `예시: 다른 사람을 탓하기만 하다니, 그 사람은 얼굴이 참 두껍다.`
+      },
+      {
+        id: `q39`,
+        set: `set3`,
+        inCore: true,
+        type: `situation`,
+        source: `46~50회`,
+        expression: `사공이 많으면 배가 산으로 간다`,
+        prompt: `모둠 활동을 할 때 모든 친구가 서로 자기 생각만 고집하다가 결국 아무것도 못 정했을 때 어울리는 속담은?`,
+        context: ``,
+        options: [
+          `사공이 많으면 배가 산으로 간다`,
+          `백지장도 맞들면 낫다`,
+          `공든 탑이 무너지랴`,
+          `물 만난 고기`
+        ],
+        answerIndex: 0,
+        meaning: `여러 사람이 자기 주장만 내세우면 일이 제대로 되기 어렵다는 뜻이에요.`,
+        example: `예시: 서로 의견만 내세우면 안 돼. 사공이 많으면 배가 산으로 가는 법이야.`
+      },
+      {
+        id: `q40`,
+        set: `set3`,
+        inCore: false,
+        type: `meaning`,
+        source: `46~50회`,
+        expression: `한배를 타다`,
+        prompt: `‘친구야, 우린 이제 한배를 탄 거나 마찬가지야’에서 ‘한배를 타다’의 뜻은?`,
+        context: ``,
+        options: [
+          `운명을 같이 하다, 입장이나 처지가 같아 함께 힘을 모으다`,
+          `강을 건너기 위해 나룻배 요금을 똑같이 나누어 내다`,
+          `같은 날짜에 태어나서 생일 잔치를 함께 열다`,
+          `사이좋게 배를 한 조각씩 나누어 먹다`
+        ],
+        answerIndex: 0,
+        meaning: `운명을 같이 하다, 입장이나 처지가 같다는 뜻이에요. 여기서 ‘한배’는 ‘같은 배’를 뜻해요.`,
+        example: `예시: 친구야, 우린 이제 한배를 탄 거나 마찬가지야. 그러니 최선을 다해 우승하자.`
+      },
+      {
+        id: `q41`,
+        set: `set3`,
+        inCore: true,
+        type: `blank`,
+        source: `46~50회`,
+        expression: `자라 보고 놀란 가슴 솥뚜껑 보고 놀란다`,
+        prompt: `어떤 사물에 몹시 놀란 사람이 비슷한 것만 봐도 겁을 낼 때 쓰는 속담을 완성하세요.`,
+        context: `“자라 보고 놀란 가슴 (       ) 보고 놀란다.”`,
+        options: [`솥뚜껑`, `거북이`, `항아리`, `냄비`],
+        answerIndex: 0,
+        meaning: `어떤 사물에 몹시 놀란 사람이 비슷한 사물만 봐도 겁을 낼 때 쓰는 속담이에요.`,
+        example: `예시: 깜짝이야! 파리를 보고 겁을 먹다니… 이런 걸 보고 자라 보고 놀란 가슴 솥뚜껑 보고 놀란다고 하는 거구나!`
+      },
+      {
+        id: `q42`,
+        set: `set3`,
+        inCore: false,
+        type: `ox`,
+        source: `31~35회`,
+        expression: `지렁이도 밟으면 꿈틀한다`,
+        prompt: `OX 퀴즈! ‘지렁이도 밟으면 꿈틀한다’는 아무리 순하고 힘없는 사람이라도 너무 무시하고 괴롭히면 참지 않는다는 뜻이다.`,
+        context: `예시 문장: “지렁이도 밟으면 꿈틀한다더니, 민우가 그렇게 화내는 모습은 처음 봤어.”`,
+        options: [`O (맞아요)`, `X (아니에요)`],
+        answerIndex: 0,
+        meaning: `맞아요! 평소 순하고 착한 친구라도 지나치게 괴롭히거나 무시하면 화를 내며 저항하게 된다는 뜻이에요.`,
+        example: `예시: 지렁이도 밟으면 꿈틀한다더니, 민우가 그렇게 화내는 모습은 처음 봤어.`
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & RUNTIME SESSION
+       ========================================================================= */
+    let appState = {
+      submissions: [],
+      shareConfig: {
+        url: ``,
+        classLabel: `우리 반 속담·관용구 복습 퀴즈`
+      }
+    };
+
+    let currentMode = `student`;
+    let selectedSetId = `core15`;
+    let selectedTeacherSubmissionId = null;
+    let isProjectorMode = false;
+
+    let session = {
+      studentNo: null,
+      studentName: ``,
+      setId: `core15`,
+      setTitle: ``,
+      questions: [],
+      currentIndex: 0,
+      isRetryRound: false,
+      answered: false,
+      lastChoiceCorrect: false,
+      answers: {},         // questionId -> selectedIndex
+      wrongIds: [],        // initial wrong IDs
+      conqueredIds: [],    // retried & answered correctly
+      submissionId: null
+    };
+
+    /* =========================================================================
+       3. INITIALIZATION & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    async function initApp() {
+      renderQuizSetCards();
+      initShareDefaults();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.submissions)) {
+              appState.submissions = saved.submissions;
+            }
+            if (saved.shareConfig && typeof saved.shareConfig === `object`) {
+              if (typeof saved.shareConfig.url === `string` && saved.shareConfig.url.trim()) {
+                appState.shareConfig.url = saved.shareConfig.url;
+              }
+              if (typeof saved.shareConfig.classLabel === `string` && saved.shareConfig.classLabel.trim()) {
+                appState.shareConfig.classLabel = saved.shareConfig.classLabel;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        /* Fallback gracefully to empty initial state */
+      }
+
+      syncShareInputsFromState();
+      updateSubmissionBadge();
+      renderTeacherDashboard();
+      renderQrCode();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            submissions: appState.submissions,
+            shareConfig: appState.shareConfig
+          });
+        }
+      } catch (e) {
+        /* Keep UI responsive even if host storage rejects */
+      }
+    }
+
+    function initShareDefaults() {
+      let defaultUrl = `https://example.com/korean-proverb-quiz`;
+      try {
+        if (window.location && window.location.href && window.location.href.startsWith(`http`)) {
+          defaultUrl = window.location.href;
+        }
+      } catch (e) {
+        /* Keep RFC 2606 safe placeholder when in srcdoc sandbox */
+      }
+      if (!appState.shareConfig.url) {
+        appState.shareConfig.url = defaultUrl;
+      }
+    }
+
+    function syncShareInputsFromState() {
+      const labelInput = document.getElementById(`qr-class-label`);
+      const urlInput = document.getElementById(`qr-url-input`);
+      if (labelInput) labelInput.value = appState.shareConfig.classLabel || `우리 반 속담·관용구 복습 퀴즈`;
+      if (urlInput) urlInput.value = appState.shareConfig.url || ``;
+    }
+
+    /* =========================================================================
+       4. NAVIGATION & MODE SWITCHING
+       ========================================================================= */
+    function switchMode(mode) {
+      currentMode = mode;
+      const views = [`student`, `teacher`, `qr`];
+      views.forEach(function(v) {
+        const mainEl = document.getElementById(`view-` + v);
+        const tabEl = document.getElementById(`tab-` + v);
+        if (mainEl) {
+          if (v === mode) mainEl.classList.remove(`is-hidden`);
+          else mainEl.classList.add(`is-hidden`);
+        }
+        if (tabEl) {
+          if (v === mode) tabEl.classList.add(`is-active`);
+          else tabEl.classList.remove(`is-active`);
+        }
+      });
+
+      if (mode === `teacher`) {
+        renderTeacherDashboard();
+      } else if (mode === `qr`) {
+        renderQrCode();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateSubmissionBadge() {
+      const badge = document.getElementById(`nav-submission-count`);
+      if (badge) badge.textContent = String(appState.submissions.length);
+    }
+
+    /* =========================================================================
+       5. STUDENT QUIZ ENTRY & QUIZ ENGINE
+       ========================================================================= */
+    function renderQuizSetCards() {
+      const grid = document.getElementById(`quiz-set-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = QUIZ_SETS.map(function(s) {
+        const isSel = s.id === selectedSetId ? `is-selected` : ``;
+        return `<button type="button" class="set-option ${isSel}" onclick="selectQuizSet('${s.id}')" aria-pressed="${s.id === selectedSetId}">
+          <span class="set-option-title">${escapeHtml(s.title)}</span>
+          <span class="set-option-meta">${escapeHtml(s.meta)}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectQuizSet(setId) {
+      selectedSetId = setId;
+      renderQuizSetCards();
+    }
+
+    function buildQuestionsForSet(setId) {
+      if (setId === `core15`) {
+        return QUESTION_BANK.filter(function(q) { return q.inCore; }).slice(0, 15);
+      }
+      if (setId === `set1` || setId === `set2` || setId === `set3`) {
+        return QUESTION_BANK.filter(function(q) { return q.set === setId; });
+      }
+      // random10
+      const copy = QUESTION_BANK.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy.slice(0, 10);
+    }
+
+    function startQuiz() {
+      const noInput = document.getElementById(`input-student-no`);
+      const nameInput = document.getElementById(`input-student-name`);
+      const errBox = document.getElementById(`entry-error`);
+      if (!noInput || !nameInput || !errBox) return;
+
+      const rawNo = parseInt(noInput.value, 10);
+      const rawName = nameInput.value.trim();
+
+      if (isNaN(rawNo) || rawNo < 1 || rawNo > 50) {
+        errBox.textContent = `출석 번호를 1부터 50 사이의 숫자로 입력해 주세요.`;
+        errBox.classList.remove(`is-hidden`);
+        noInput.focus();
+        return;
+      }
+      if (!rawName || rawName.length < 1) {
+        errBox.textContent = `학생 이름을 입력한 뒤 ‘퀴즈 시작하기’를 눌러 주세요.`;
+        errBox.classList.remove(`is-hidden`);
+        nameInput.focus();
+        return;
+      }
+      errBox.classList.add(`is-hidden`);
+
+      const setObj = QUIZ_SETS.find(function(s) { return s.id === selectedSetId; }) || QUIZ_SETS[0];
+      const qs = buildQuestionsForSet(selectedSetId);
+
+      // Prepare shuffled option order per question so students think carefully
+      const prepared = qs.map(function(q) {
+        if (q.type === `ox`) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.slice(),
+            correctDisplayIndex: q.answerIndex
+          });
+        }
+        const pairs = q.options.map(function(text, idx) {
+          return { text: text, isCorrect: idx === q.answerIndex };
+        });
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i];
+          pairs[i] = pairs[j];
+          pairs[j] = tmp;
+        }
+        return Object.assign({}, q, {
+          displayOptions: pairs.map(function(p) { return p.text; }),
+          correctDisplayIndex: pairs.findIndex(function(p) { return p.isCorrect; })
+        });
+      });
+
+      session = {
+        studentNo: rawNo,
+        studentName: rawName,
+        setId: setObj.id,
+        setTitle: setObj.title,
+        questions: prepared,
+        currentIndex: 0,
+        isRetryRound: false,
+        answered: false,
+        lastChoiceCorrect: false,
+        answers: {},
+        wrongIds: [],
+        conqueredIds: [],
+        submissionId: null
+      };
+
+      showStudentStage(`quiz`);
+      renderCurrentQuestion();
+    }
+
+    function showStudentStage(stage) {
+      const stages = [`entry`, `quiz`, `result`];
+      stages.forEach(function(st) {
+        const el = document.getElementById(`student-` + st);
+        if (!el) return;
+        if (st === stage) el.classList.remove(`is-hidden`);
+        else el.classList.add(`is-hidden`);
+      });
+    }
+
+    function exitQuizToEntry() {
+      showStudentStage(`entry`);
+    }
+
+    function resetToEntry() {
+      const noInput = document.getElementById(`input-student-no`);
+      const nameInput = document.getElementById(`input-student-name`);
+      if (noInput) noInput.value = ``;
+      if (nameInput) nameInput.value = ``;
+      showStudentStage(`entry`);
+    }
+
+    function getTypeLabel(type) {
+      if (type === `meaning`) return `뜻 맞히기`;
+      if (type === `situation`) return `상황에 맞는 표현`;
+      if (type === `blank`) return `빈칸 채우기`;
+      if (type === `ox`) return `OX 퀴즈`;
+      return `퀴즈`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = session.questions[session.currentIndex];
+      if (!q) return;
+
+      session.answered = false;
+
+      const studentBadge = document.getElementById(`quiz-student-badge`);
+      const setBadge = document.getElementById(`quiz-set-badge`);
+      const retryBadge = document.getElementById(`quiz-retry-badge`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const progressText = document.getElementById(`quiz-progress-text`);
+
+      if (studentBadge) studentBadge.textContent = `${session.studentNo}번 ${session.studentName}`;
+      if (setBadge) setBadge.textContent = session.setTitle;
+      if (retryBadge) {
+        if (session.isRetryRound) retryBadge.classList.remove(`is-hidden`);
+        else retryBadge.classList.add(`is-hidden`);
+      }
+
+      const solvedCorrectCount = session.isRetryRound
+        ? session.conqueredIds.length
+        : session.questions.filter(function(item) {
+            return session.answers[item.id] === item.correctDisplayIndex;
+          }).length;
+      if (scoreBadge) {
+        scoreBadge.textContent = session.isRetryRound
+          ? `오답 정복: ${solvedCorrectCount} / ${session.questions.length}`
+          : `맞힌 문제: ${solvedCorrectCount}`;
+      }
+
+      const pct = Math.round(((session.currentIndex + 1) / session.questions.length) * 100);
+      if (progressFill) {
+        progressFill.style.width = `${pct}%`;
+        if (session.isRetryRound) progressFill.classList.add(`is-retry`);
+        else progressFill.classList.remove(`is-retry`);
+      }
+      if (progressText) {
+        progressText.textContent = `${session.currentIndex + 1} / ${session.questions.length}`;
+      }
+
+      const typeTag = document.getElementById(`q-type-tag`);
+      const sourceTag = document.getElementById(`q-source-tag`);
+      const promptEl = document.getElementById(`q-prompt`);
+      const contextEl = document.getElementById(`q-context`);
+      const optionsEl = document.getElementById(`q-options`);
+      const feedbackEl = document.getElementById(`q-feedback`);
+
+      if (typeTag) typeTag.textContent = getTypeLabel(q.type);
+      if (sourceTag) sourceTag.textContent = q.source;
+      if (promptEl) promptEl.textContent = q.prompt;
+      if (contextEl) {
+        if (q.context && q.context.trim()) {
+          contextEl.textContent = q.context;
+          contextEl.classList.remove(`is-hidden`);
+        } else {
+          contextEl.classList.add(`is-hidden`);
+        }
+      }
+      if (feedbackEl) feedbackEl.classList.add(`is-hidden`);
+
+      if (optionsEl) {
+        if (q.type === `ox`) optionsEl.classList.add(`is-ox`);
+        else optionsEl.classList.remove(`is-ox`);
+
+        optionsEl.innerHTML = q.displayOptions.map(function(optText, idx) {
+          if (q.type === `ox`) {
+            return `<button type="button" class="option-btn is-ox-card" onclick="selectOption(${idx})">
+              <span>${escapeHtml(optText)}</span>
+            </button>`;
+          }
+          return `<button type="button" class="option-btn" onclick="selectOption(${idx})">
+            <span class="option-num">${idx + 1}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectOption(chosenIdx) {
+      if (session.answered) return;
+      const q = session.questions[session.currentIndex];
+      if (!q) return;
+
+      session.answered = true;
+      const isCorrect = chosenIdx === q.correctDisplayIndex;
+      session.lastChoiceCorrect = isCorrect;
+
+      if (session.isRetryRound) {
+        if (isCorrect && session.conqueredIds.indexOf(q.id) === -1) {
+          session.conqueredIds.push(q.id);
+        }
+      } else {
+        session.answers[q.id] = chosenIdx;
+        if (!isCorrect && session.wrongIds.indexOf(q.id) === -1) {
+          session.wrongIds.push(q.id);
+        }
+      }
+
+      // Highlight options
+      const optionsEl = document.getElementById(`q-options`);
+      if (optionsEl) {
+        const btns = optionsEl.querySelectorAll(`.option-btn`);
+        btns.forEach(function(btn, idx) {
+          btn.disabled = true;
+          if (idx === q.correctDisplayIndex) {
+            btn.classList.add(`is-correct`);
+          } else if (idx === chosenIdx && !isCorrect) {
+            btn.classList.add(`is-wrong`);
+          }
+        });
+      }
+
+      // Update live score badge
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      if (scoreBadge) {
+        if (session.isRetryRound) {
+          scoreBadge.textContent = `오답 정복: ${session.conqueredIds.length} / ${session.questions.length}`;
+        } else {
+          const correctNow = session.questions.filter(function(item) {
+            return session.answers[item.id] === item.correctDisplayIndex;
+          }).length;
+          scoreBadge.textContent = `맞힌 문제: ${correctNow}`;
+        }
+      }
+
+      // Show Feedback
+      const feedbackEl = document.getElementById(`q-feedback`);
+      const fbTitle = document.getElementById(`fb-title`);
+      const fbMeaning = document.getElementById(`fb-meaning`);
+      const fbExample = document.getElementById(`fb-example`);
+      const nextBtn = document.getElementById(`btn-next-question`);
+
+      if (feedbackEl && fbTitle && fbMeaning && fbExample) {
+        feedbackEl.classList.remove(`is-hidden`, `is-correct`, `is-wrong`);
+        feedbackEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        fbTitle.textContent = isCorrect
+          ? `정답이에요! [${q.expression}]`
+          : `아쉬워요! 정답은 [${q.expression}]이에요.`;
+        fbMeaning.textContent = `뜻: ${q.meaning}`;
+        fbExample.textContent = q.example;
+      }
+
+      if (nextBtn) {
+        const isLast = session.currentIndex >= session.questions.length - 1;
+        const span = nextBtn.querySelector(`span`);
+        if (span) {
+          span.textContent = isLast
+            ? (session.isRetryRound ? `재도전 결과 확인하기` : `결과 및 오답 노트 보기`)
+            : `다음 문제로`;
+        }
+      }
+    }
+
+    async function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex += 1;
+        renderCurrentQuestion();
+        return;
+      }
+      await finishQuizRound();
+    }
+
+    async function finishQuizRound() {
+      if (!session.isRetryRound) {
+        // Save first submission
+        const total = session.questions.length;
+        const initialCorrect = total - session.wrongIds.length;
+        const initialScore = Math.round((initialCorrect / total) * 100);
+        const nowStr = formatKoreanTime(new Date());
+        const newId = `sub_` + Date.now() + `_` + Math.floor(Math.random() * 1000);
+
+        const wrongDetails = session.wrongIds.map(function(qId) {
+          const q = session.questions.find(function(item) { return item.id === qId; });
+          const chosenIdx = session.answers[qId];
+          return {
+            qId: qId,
+            expression: q ? q.expression : ``,
+            prompt: q ? q.prompt : ``,
+            chosenText: q && typeof chosenIdx === `number` ? q.displayOptions[chosenIdx] : `미응답`,
+            correctText: q ? q.displayOptions[q.correctDisplayIndex] : ``,
+            meaning: q ? q.meaning : ``,
+            example: q ? q.example : ``
+          };
+        });
+
+        const record = {
+          id: newId,
+          studentNo: session.studentNo,
+          studentName: session.studentName,
+          setId: session.setId,
+          setTitle: session.setTitle,
+          totalQuestions: total,
+          initialCorrect: initialCorrect,
+          initialScore: initialScore,
+          finalCorrect: initialCorrect,
+          finalScore: initialScore,
+          wrongIds: session.wrongIds.slice(),
+          wrongDetails: wrongDetails,
+          conqueredIds: [],
+          retryDone: false,
+          submittedAt: nowStr
+        };
+
+        session.submissionId = newId;
+        appState.submissions.unshift(record);
+        selectedTeacherSubmissionId = newId;
+        updateSubmissionBadge();
+        await persistState();
+      } else {
+        // Update existing submission with retry results
+        const target = appState.submissions.find(function(s) { return s.id === session.submissionId; });
+        if (target) {
+          target.conqueredIds = session.conqueredIds.slice();
+          target.finalCorrect = target.initialCorrect + session.conqueredIds.length;
+          target.finalScore = Math.round((target.finalCorrect / target.totalQuestions) * 100);
+          target.retryDone = true;
+          await persistState();
+        }
+      }
+
+      renderResultScreen();
+      showStudentStage(`result`);
+    }
+
+    function renderResultScreen() {
+      const record = appState.submissions.find(function(s) { return s.id === session.submissionId; });
+      if (!record) return;
+
+      const resStudent = document.getElementById(`res-student-badge`);
+      const resSet = document.getElementById(`res-set-badge`);
+      const resRank = document.getElementById(`res-rank-badge`);
+      const resScoreMain = document.getElementById(`res-score-main`);
+      const resScoreDetail = document.getElementById(`res-score-detail`);
+      const resRetrySummary = document.getElementById(`res-retry-summary`);
+      const btnRetry = document.getElementById(`btn-retry-wrong`);
+      const btnRetryLabel = document.getElementById(`btn-retry-wrong-label`);
+
+      if (resStudent) resStudent.textContent = `${record.studentNo}번 ${record.studentName}`;
+      if (resSet) resSet.textContent = record.setTitle;
+
+      const activeScore = record.retryDone ? record.finalScore : record.initialScore;
+      const activeCorrect = record.retryDone ? record.finalCorrect : record.initialCorrect;
+
+      if (resScoreMain) resScoreMain.textContent = `${activeScore}점`;
+      if (resScoreDetail) {
+        resScoreDetail.textContent = `${record.totalQuestions}문제 중 ${activeCorrect}문제 정답`;
+      }
+
+      if (resRank) {
+        resRank.classList.remove(`tag-positive`, `tag-pink`, `tag-warning`);
+        if (activeScore >= 90) {
+          resRank.textContent = `똑똑 문해력 박사`;
+          resRank.classList.add(`tag-positive`);
+        } else if (activeScore >= 70) {
+          resRank.textContent = `반짝이는 우리말 지킴이`;
+          resRank.classList.add(`tag-pink`);
+        } else {
+          resRank.textContent = `열심히 배우는 도전자`;
+          resRank.classList.add(`tag-warning`);
+        }
+      }
+
+      const remainingWrongIds = record.wrongIds.filter(function(id) {
+        return record.conqueredIds.indexOf(id) === -1;
+      });
+
+      if (resRetrySummary) {
+        if (record.wrongIds.length === 0) {
+          resRetrySummary.textContent = `한 문제도 틀리지 않고 모두 맞혔어요! 정말 대단해요.`;
+        } else if (record.retryDone) {
+          resRetrySummary.textContent = `첫 점수 ${record.initialScore}점 → 오답 재도전 후 최종 ${record.finalScore}점! (틀린 ${record.wrongIds.length}문제 중 ${record.conqueredIds.length}문제 정복)`;
+        } else {
+          resRetrySummary.textContent = `틀린 ${record.wrongIds.length}문제를 아래 오답 노트에서 살펴보고 다시 도전해 보세요!`;
+        }
+      }
+
+      if (btnRetry && btnRetryLabel) {
+        if (remainingWrongIds.length > 0) {
+          btnRetry.classList.remove(`is-hidden`);
+          btnRetryLabel.textContent = `틀린 문제 다시 도전하기 (${remainingWrongIds.length}문제)`;
+        } else {
+          btnRetry.classList.add(`is-hidden`);
+        }
+      }
+
+      // Render Wrong-Answer Notebook cards
+      const nbHeading = document.getElementById(`notebook-heading`);
+      const nbSub = document.getElementById(`notebook-sub`);
+      const nbGrid = document.getElementById(`wrong-notebook-grid`);
+      if (!nbGrid) return;
+
+      if (record.wrongDetails.length === 0) {
+        if (nbHeading) nbHeading.textContent = `만점 축하! 완벽 복습 완료`;
+        if (nbSub) nbSub.textContent = `이번 세트에서 틀린 문제가 없어요. 다른 퀴즈 세트에도 도전해 보세요.`;
+        nbGrid.innerHTML = `<div class="notebook-card" style="grid-column: 1 / -1;">
+          <span class="concept-tag tag-positive" style="align-self: flex-start;">100점 달성</span>
+          <h3 style="margin: 0;">모든 속담과 관용어를 정확하게 맞혔습니다!</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">교사 대시보드에도 100점 기록이 멋지게 저장되었어요.</p>
+        </div>`;
+      } else {
+        if (nbHeading) nbHeading.textContent = `나의 오답 노트 (${record.wrongDetails.length}문제)`;
+        if (nbSub) nbSub.textContent = `내가 고른 답과 정답을 비교하며 뜻과 예시를 꼭 기억해 두세요.`;
+        nbGrid.innerHTML = record.wrongDetails.map(function(item) {
+          const isConquered = record.conqueredIds.indexOf(item.qId) !== -1;
+          const statusTag = isConquered
+            ? `<span class="concept-tag tag-positive">재도전 정복 완료</span>`
+            : `<span class="concept-tag tag-error">다시 확인 필요</span>`;
+          return `<article class="notebook-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <strong style="font-size: var(--subhead-size); color: var(--primary);">${escapeHtml(item.expression)}</strong>
+              ${statusTag}
+            </div>
+            <p style="margin: 0; font-weight: 700;">${escapeHtml(item.prompt)}</p>
+            <div class="answer-compare">
+              <div>
+                <span class="ans-col-label">내가 고른 답</span>
+                <span style="color: var(--error); font-weight: 700;">${escapeHtml(item.chosenText)}</span>
+              </div>
+              <div>
+                <span class="ans-col-label">정답</span>
+                <span style="color: var(--positive); font-weight: 700;">${escapeHtml(item.correctText)}</span>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: var(--body-size);"><strong>뜻:</strong> ${escapeHtml(item.meaning)}</p>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">${escapeHtml(item.example)}</p>
+          </article>`;
+        }).join(``);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startRetryWrong() {
+      const record = appState.submissions.find(function(s) { return s.id === session.submissionId; });
+      if (!record) return;
+
+      const remainingIds = record.wrongIds.filter(function(id) {
+        return record.conqueredIds.indexOf(id) === -1;
+      });
+      if (remainingIds.length === 0) return;
+
+      const retryQuestions = remainingIds.map(function(qId) {
+        const orig = QUESTION_BANK.find(function(q) { return q.id === qId; });
+        if (!orig) return null;
+        if (orig.type === `ox`) {
+          return Object.assign({}, orig, {
+            displayOptions: orig.options.slice(),
+            correctDisplayIndex: orig.answerIndex
+          });
+        }
+        const pairs = orig.options.map(function(text, idx) {
+          return { text: text, isCorrect: idx === orig.answerIndex };
+        });
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i];
+          pairs[i] = pairs[j];
+          pairs[j] = tmp;
+        }
+        return Object.assign({}, orig, {
+          displayOptions: pairs.map(function(p) { return p.text; }),
+          correctDisplayIndex: pairs.findIndex(function(p) { return p.isCorrect; })
+        });
+      }).filter(Boolean);
+
+      session.questions = retryQuestions;
+      session.currentIndex = 0;
+      session.isRetryRound = true;
+      session.answered = false;
+      session.conqueredIds = record.conqueredIds.slice();
+
+      showStudentStage(`quiz`);
+      renderCurrentQuestion();
+    }
+
+    /* =========================================================================
+       6. TEACHER DASHBOARD & ANALYTICS
+       ========================================================================= */
+    function renderTeacherDashboard() {
+      const subs = appState.submissions;
+      const totalCountEl = document.getElementById(`kpi-total-count`);
+      const uniqueEl = document.getElementById(`kpi-unique-students`);
+      const avgScoreEl = document.getElementById(`kpi-avg-score`);
+      const avgRetryEl = document.getElementById(`kpi-avg-retry`);
+      const highCountEl = document.getElementById(`kpi-high-count`);
+      const highRatioEl = document.getElementById(`kpi-high-ratio`);
+      const topMissedEl = document.getElementById(`kpi-top-missed`);
+      const topMissedCountEl = document.getElementById(`kpi-top-missed-count`);
+
+      const emptyBox = document.getElementById(`teacher-empty`);
+      const populatedBox = document.getElementById(`teacher-populated`);
+
+      if (subs.length === 0) {
+        if (totalCountEl) totalCountEl.textContent = `0건`;
+        if (uniqueEl) uniqueEl.textContent = `참여 학생 0명`;
+        if (avgScoreEl) avgScoreEl.textContent = `--점`;
+        if (avgRetryEl) avgRetryEl.textContent = `재도전 후 평균: --점`;
+        if (highCountEl) highCountEl.textContent = `0건`;
+        if (highRatioEl) highRatioEl.textContent = `제출 대비 --%`;
+        if (topMissedEl) topMissedEl.textContent = `데이터 없음`;
+        if (topMissedCountEl) topMissedCountEl.textContent = `제출 기록이 쌓이면 표시됩니다`;
+        if (emptyBox) emptyBox.classList.remove(`is-hidden`);
+        if (populatedBox) populatedBox.classList.add(`is-hidden`);
+        return;
+      }
+
+      if (emptyBox) emptyBox.classList.add(`is-hidden`);
+      if (populatedBox) populatedBox.classList.remove(`is-hidden`);
+
+      // Compute KPIs
+      const uniqueKeys = {};
+      let sumInitial = 0;
+      let sumFinal = 0;
+      let highCount = 0;
+      const missedFreq = {};
+
+      subs.forEach(function(s) {
+        uniqueKeys[`${s.studentNo}_${s.studentName}`] = true;
+        sumInitial += s.initialScore;
+        sumFinal += s.finalScore;
+        if (s.finalScore >= 80) highCount += 1;
+        if (Array.isArray(s.wrongDetails)) {
+          s.wrongDetails.forEach(function(w) {
+            if (w.expression) {
+              missedFreq[w.expression] = (missedFreq[w.expression] || 0) + 1;
+            }
+          });
+        }
+      });
+
+      const avgInitial = Math.round(sumInitial / subs.length);
+      const avgFinal = Math.round(sumFinal / subs.length);
+      const highPct = Math.round((highCount / subs.length) * 100);
+
+      const missedEntries = Object.keys(missedFreq).map(function(expr) {
+        return { expression: expr, count: missedFreq[expr] };
+      }).sort(function(a, b) {
+        return b.count - a.count;
+      });
+
+      if (totalCountEl) totalCountEl.textContent = `${subs.length}건`;
+      if (uniqueEl) uniqueEl.textContent = `참여 학생 ${Object.keys(uniqueKeys).length}명`;
+      if (avgScoreEl) avgScoreEl.textContent = `${avgInitial}점`;
+      if (avgRetryEl) avgRetryEl.textContent = `재도전 후 최종 평균: ${avgFinal}점`;
+      if (highCountEl) highCountEl.textContent = `${highCount}건`;
+      if (highRatioEl) highRatioEl.textContent = `제출 대비 ${highPct}%`;
+
+      if (missedEntries.length > 0) {
+        if (topMissedEl) topMissedEl.textContent = missedEntries[0].expression;
+        if (topMissedCountEl) topMissedCountEl.textContent = `총 ${missedEntries[0].count}회 오답`;
+      } else {
+        if (topMissedEl) topMissedEl.textContent = `오답 없음!`;
+        if (topMissedCountEl) topMissedCountEl.textContent = `모든 제출이 100점이에요`;
+      }
+
+      // Filter and sort table
+      const searchInput = document.getElementById(`teacher-search`);
+      const filterSelect = document.getElementById(`teacher-filter`);
+      const sortSelect = document.getElementById(`teacher-sort`);
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const filterVal = filterSelect ? filterSelect.value : `all`;
+      const sortVal = sortSelect ? sortSelect.value : `latest`;
+
+      let filtered = subs.filter(function(s) {
+        if (query) {
+          const matchName = s.studentName.toLowerCase().indexOf(query) !== -1;
+          const matchNo = String(s.studentNo).indexOf(query) !== -1;
+          if (!matchName && !matchNo) return false;
+        }
+        if (filterVal === `has-wrong`) return s.wrongIds.length > 0;
+        if (filterVal === `retried`) return s.retryDone;
+        if (filterVal === `perfect`) return s.finalScore === 100;
+        return true;
+      });
+
+      filtered = filtered.slice().sort(function(a, b) {
+        if (sortVal === `no-asc`) return a.studentNo - b.studentNo;
+        if (sortVal === `score-desc`) return b.finalScore - a.finalScore;
+        if (sortVal === `score-asc`) return a.finalScore - b.finalScore;
+        return 0; // latest preserves insertion order (unshift)
+      });
+
+      const tbody = document.getElementById(`teacher-table-body`);
+      if (tbody) {
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">조건에 맞는 학생 기록이 없습니다. 검색어나 필터를 변경해 보세요.</td></tr>`;
+        } else {
+          tbody.innerHTML = filtered.map(function(s) {
+            const isSel = s.id === selectedTeacherSubmissionId ? `is-selected-row` : ``;
+            const wrongCount = s.wrongIds.length;
+            const retryBadge = s.retryDone
+              ? `<span class="concept-tag tag-positive" style="margin: 0 0 0 4px;">정복 +${s.conqueredIds.length}</span>`
+              : ``;
+            return `<tr class="${isSel}">
+              <td><strong>${s.studentNo}번</strong></td>
+              <td><strong>${escapeHtml(s.studentName)}</strong></td>
+              <td>${escapeHtml(s.setTitle)}</td>
+              <td>${s.initialScore}점</td>
+              <td><strong style="color: var(--primary);">${s.finalScore}점</strong>${retryBadge}</td>
+              <td>${wrongCount}개</td>
+              <td style="font-size: var(--label-size); color: var(--on-surface-variant);">${escapeHtml(s.submittedAt)}</td>
+              <td>
+                <button type="button" class="btn btn-quiet" style="min-height: 36px; padding: 4px 12px;" onclick="selectTeacherStudent('${s.id}')">상세</button>
+              </td>
+            </tr>`;
+          }).join(``);
+        }
+      }
+
+      renderTeacherStudentDetail();
+      renderMissedChart(missedEntries.slice(0, 5));
+    }
+
+    function selectTeacherStudent(submissionId) {
+      selectedTeacherSubmissionId = submissionId;
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherStudentDetail() {
+      const panel = document.getElementById(`teacher-detail-panel`);
+      if (!panel) return;
+
+      const s = appState.submissions.find(function(item) { return item.id === selectedTeacherSubmissionId; })
+        || appState.submissions[0];
+      if (!s) {
+        panel.innerHTML = `<p class="subtitle">학생을 선택하면 상세 내역이 표시됩니다.</p>`;
+        return;
+      }
+
+      if (!s.wrongDetails || s.wrongDetails.length === 0) {
+        panel.innerHTML = `<div class="concept-box">
+          <span class="concept-tag tag-positive">${s.studentNo}번 ${escapeHtml(s.studentName)} · 100점 만점</span>
+          <p style="margin: 0;">${escapeHtml(s.setTitle)}에서 틀린 문제 없이 모두 맞혔습니다!</p>
+        </div>`;
+        return;
+      }
+
+      const itemsHtml = s.wrongDetails.map(function(w) {
+        const conquered = s.conqueredIds && s.conqueredIds.indexOf(w.qId) !== -1;
+        const badge = conquered
+          ? `<span class="concept-tag tag-positive" style="margin: 0;">재도전 정복</span>`
+          : `<span class="concept-tag tag-error" style="margin: 0;">오답</span>`;
+        return `<div class="concept-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+            <strong style="color: var(--primary);">${escapeHtml(w.expression)}</strong>
+            ${badge}
+          </div>
+          <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+            선택: <span style="color: var(--error); font-weight: 700;">${escapeHtml(w.chosenText)}</span> · 정답: <span style="color: var(--positive); font-weight: 700;">${escapeHtml(w.correctText)}</span>
+          </div>
+        </div>`;
+      }).join(``);
+
+      panel.innerHTML = `<div style="margin-bottom: var(--space-sm); font-weight: 800;">
+          ${s.studentNo}번 ${escapeHtml(s.studentName)} (${escapeHtml(s.setTitle)}) — 첫 ${s.initialScore}점 / 최종 ${s.finalScore}점
+        </div>` + itemsHtml;
+    }
+
+    function renderMissedChart(topEntries) {
+      const container = document.getElementById(`teacher-missed-chart`);
+      if (!container) return;
+
+      if (!topEntries || topEntries.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="padding: var(--space-lg);">
+          <p style="margin: 0;">아직 오답 데이터가 없습니다. 학생들이 어려워하는 표현이 생기면 막대 차트로 보여 드립니다.</p>
+        </div>`;
+        return;
+      }
+
+      const maxCount = Math.max.apply(null, topEntries.map(function(e) { return e.count; })) || 1;
+      const seriesColors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`, `var(--data-1)`];
+      const rowH = 44;
+      const topPad = 14;
+      const svgH = topPad + topEntries.length * rowH + 16;
+      const svgW = 420;
+      const barStart = 175;
+      const maxBarW = 195;
+
+      let gridLines = ``;
+      for (let t = 1; t <= 3; t++) {
+        const gx = barStart + (maxBarW * t) / 3;
+        gridLines += `<line x1="${gx}" y1="6" x2="${gx}" y2="${svgH - 12}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>`;
+      }
+
+      const bars = topEntries.map(function(entry, idx) {
+        const y = topPad + idx * rowH;
+        const barW = Math.max(18, Math.round((entry.count / maxCount) * maxBarW));
+        const color = seriesColors[idx % seriesColors.length];
+        const shortName = entry.expression.length > 13
+          ? entry.expression.slice(0, 12) + `…`
+          : entry.expression;
+        return `<g>
+          <text x="4" y="${y + 18}" fill="var(--on-surface)" font-size="13" font-weight="700">${escapeHtml(shortName)}</text>
+          <rect x="${barStart}" y="${y + 4}" width="${barW}" height="18" rx="9" fill="${color}"></rect>
+          <circle cx="${barStart + barW}" cy="${y + 13}" r="6" fill="${color}"></circle>
+          <text x="${barStart + barW + 14}" y="${y + 18}" fill="var(--on-surface)" font-size="13" font-weight="800">${entry.count}회</text>
+        </g>`;
+      }).join(``);
+
+      container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" height="${svgH}" role="img" aria-label="자주 틀리는 속담과 관용구 순위 차트">
+        ${gridLines}
+        ${bars}
+      </svg>`;
+    }
+
+    function exportCsv() {
+      if (appState.submissions.length === 0) return;
+
+      const header = [`번호`, `이름`, `퀴즈 세트`, `총 문항`, `첫 정답수`, `첫 점수`, `재도전 완료`, `최종 정답수`, `최종 점수`, `오답 표현`, `제출 시각`];
+      const rows = appState.submissions.map(function(s) {
+        const wrongExprs = (s.wrongDetails || []).map(function(w) { return w.expression; }).join(` / `);
+        return [
+          s.studentNo,
+          s.studentName,
+          s.setTitle,
+          s.totalQuestions,
+          s.initialCorrect,
+          s.initialScore,
+          s.retryDone ? `완료` : `미완료`,
+          s.finalCorrect,
+          s.finalScore,
+          wrongExprs || `없음`,
+          s.submittedAt
+        ].map(csvEscape).join(`,`);
+      });
+
+      const csvContent = `\uFEFF` + header.map(csvEscape).join(`,`) + `\n` + rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `우리말_속담관용구_퀴즈결과.csv`
+        });
+      }
+    }
+
+    async function clearSubmissionsInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `정말 모두 지울까요? (다시 클릭)`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            const sp = btn.querySelector(`span`);
+            if (sp) sp.textContent = `기록 초기화`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `기록 초기화`;
+
+      appState.submissions = [];
+      selectedTeacherSubmissionId = null;
+      updateSubmissionBadge();
+      await persistState();
+      renderTeacherDashboard();
+    }
+
+    /* =========================================================================
+       7. QR CODE SHARING & PURE-JS ISO/IEC 18004 QR ENCODER (Versions 1–10, EC M)
+       ========================================================================= */
+    async function updateQrSettings() {
+      const labelInput = document.getElementById(`qr-class-label`);
+      const urlInput = document.getElementById(`qr-url-input`);
+      if (labelInput) appState.shareConfig.classLabel = labelInput.value;
+      if (urlInput) appState.shareConfig.url = urlInput.value;
+
+      renderQrCode();
+      await persistState();
+    }
+
+    function toggleProjectorMode() {
+      isProjectorMode = !isProjectorMode;
+      const layout = document.getElementById(`qr-layout-container`);
+      const controls = document.getElementById(`qr-controls-card`);
+      const exitBtn = document.getElementById(`btn-exit-projector`);
+      if (layout) {
+        if (isProjectorMode) layout.classList.add(`is-projector`);
+        else layout.classList.remove(`is-projector`);
+      }
+      if (controls) {
+        if (isProjectorMode) controls.classList.add(`is-hidden`);
+        else controls.classList.remove(`is-hidden`);
+      }
+      if (exitBtn) {
+        if (isProjectorMode) exitBtn.classList.remove(`is-hidden`);
+        else exitBtn.classList.add(`is-hidden`);
+      }
+    }
+
+    function copyShareUrl(btn) {
+      const urlText = appState.shareConfig.url || ``;
+      if (!urlText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlText).catch(function() {});
+      }
+      if (btn) {
+        const span = btn.querySelector(`span`);
+        if (span) {
+          span.textContent = `복사 완료!`;
+          setTimeout(function() { span.textContent = `주소 복사`; }, 1800);
+        }
+      }
+    }
+
+    let lastQrMatrix = null;
+
+    function renderQrCode() {
+      const badgeEl = document.getElementById(`qr-poster-badge`);
+      const captionEl = document.getElementById(`qr-url-caption`);
+      const containerEl = document.getElementById(`qr-svg-container`);
+      const warningEl = document.getElementById(`qr-warning`);
+
+      const classLabel = (appState.shareConfig.classLabel || `우리 반 속담·관용구 복습 퀴즈`).trim();
+      const targetText = (appState.shareConfig.url || `https://example.com/korean-proverb-quiz`).trim();
+
+      if (badgeEl) badgeEl.textContent = classLabel || `우리 반 속담·관용구 복습 퀴즈`;
+      if (captionEl) captionEl.textContent = targetText;
+
+      const matrix = generateQrMatrix(targetText);
+      if (!matrix) {
+        if (warningEl) {
+          warningEl.textContent = `입력한 주소가 너무 길어서(210바이트 초과) QR 코드로 만들 수 없어요. 조금 더 짧은 링크를 입력해 주세요.`;
+          warningEl.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+      if (warningEl) warningEl.classList.add(`is-hidden`);
+
+      lastQrMatrix = matrix;
+      const n = matrix.length;
+      const quiet = 4;
+      const total = n + quiet * 2;
+
+      let rects = ``;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="var(--on-surface)"></rect>`;
+          }
+        }
+      }
+
+      if (containerEl) {
+        containerEl.innerHTML = `<svg viewBox="0 0 ${total} ${total}" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="스캔 가능한 QR 코드">
+          <rect x="0" y="0" width="${total}" height="${total}" fill="var(--surface-container-low)"></rect>
+          ${rects}
+        </svg>`;
+      }
+    }
+
+    function downloadQrPng() {
+      if (!lastQrMatrix) return;
+      const n = lastQrMatrix.length;
+      const quiet = 4;
+      const scale = 10;
+      const size = (n + quiet * 2) * scale;
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const bgHex = styles.getPropertyValue(`--surface-container-low`).trim() || `white`;
+      const fgHex = styles.getPropertyValue(`--on-surface`).trim() || `black`;
+
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = fgHex;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (lastQrMatrix[r][c]) {
+            ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+
+      const dataUrl = canvas.toDataURL(`image/png`);
+      if (!dataUrl || typeof dataUrl !== `string` || dataUrl.indexOf(`,`) === -1) return;
+      const base64 = dataUrl.split(`,`)[1];
+      if (base64 && window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: `속담퀴즈_공유_QR코드.png`
+        });
+      }
+    }
+
+    // Pure JS ISO/IEC 18004 QR Code Generator (Byte Mode, EC Level M, Versions 1..10)
+    const QR_GF_EXP = new Array(512);
+    const QR_GF_LOG = new Array(256);
+    (function initGaloisField() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) {
+        QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+      }
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function rsGeneratorPoly(ecCount) {
+      let poly = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function rsComputeEc(data, ecCount) {
+      const gen = rsGeneratorPoly(ecCount);
+      const res = new Array(data.length + ecCount).fill(0);
+      for (let i = 0; i < data.length; i++) res[i] = data[i];
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            res[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    // Version specs for EC Level M (versions 1..10)
+    const QR_M_SPECS = [
+      null,
+      { size: 21, totalData: 16, ecPerBlock: 10, blocks: [[1, 16]], align: [] },
+      { size: 25, totalData: 28, ecPerBlock: 16, blocks: [[1, 28]], align: [6, 18] },
+      { size: 29, totalData: 44, ecPerBlock: 26, blocks: [[1, 44]], align: [6, 22] },
+      { size: 33, totalData: 64, ecPerBlock: 18, blocks: [[2, 32]], align: [6, 26] },
+      { size: 37, totalData: 86, ecPerBlock: 24, blocks: [[2, 43]], align: [6, 30] },
+      { size: 41, totalData: 108, ecPerBlock: 16, blocks: [[4, 27]], align: [6, 34] },
+      { size: 45, totalData: 124, ecPerBlock: 18, blocks: [[4, 31]], align: [6, 22, 38] },
+      { size: 49, totalData: 154, ecPerBlock: 22, blocks: [[2, 38], [2, 39]], align: [6, 24, 42] },
+      { size: 53, totalData: 182, ecPerBlock: 22, blocks: [[3, 36], [2, 37]], align: [6, 26, 46] },
+      { size: 57, totalData: 216, ecPerBlock: 26, blocks: [[4, 43], [1, 44]], align: [6, 28, 50] }
+    ];
+
+    function generateQrMatrix(text) {
+      const bytes = new TextEncoder().encode(text);
+      let version = 0;
+      for (let v = 1; v <= 10; v++) {
+        const countBits = v <= 9 ? 8 : 16;
+        const neededBits = 4 + countBits + bytes.length * 8;
+        if (neededBits <= QR_M_SPECS[v].totalData * 8) {
+          version = v;
+          break;
+        }
+      }
+      if (version === 0) return null;
+
+      const spec = QR_M_SPECS[version];
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bits.push((val >> i) & 1);
+        }
+      }
+
+      pushBits(4, 4); // Byte mode
+      pushBits(bytes.length, version <= 9 ? 8 : 16);
+      for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+      const capBits = spec.totalData * 8;
+      const termLen = Math.min(4, capBits - bits.length);
+      for (let i = 0; i < termLen; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const padBytes = [0xEC, 0x11];
+      let padIdx = 0;
+      while (bits.length < capBits) {
+        pushBits(padBytes[padIdx % 2], 8);
+        padIdx++;
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byteVal = 0;
+        for (let b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
+        dataCodewords.push(byteVal);
+      }
+
+      // Split into blocks and compute EC
+      const dataBlocks = [];
+      const ecBlocks = [];
+      let offset = 0;
+      spec.blocks.forEach(function(pair) {
+        const count = pair[0];
+        const len = pair[1];
+        for (let k = 0; k < count; k++) {
+          const blk = dataCodewords.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(blk);
+          ecBlocks.push(rsComputeEc(blk, spec.ecPerBlock));
+        }
+      });
+
+      // Interleave
+      const finalBytes = [];
+      const maxDataLen = Math.max.apply(null, dataBlocks.map(function(b) { return b.length; }));
+      for (let i = 0; i < maxDataLen; i++) {
+        for (let b = 0; b < dataBlocks.length; b++) {
+          if (i < dataBlocks[b].length) finalBytes.push(dataBlocks[b][i]);
+        }
+      }
+      for (let i = 0; i < spec.ecPerBlock; i++) {
+        for (let b = 0; b < ecBlocks.length; b++) {
+          finalBytes.push(ecBlocks[b][i]);
+        }
+      }
+
+      const n = spec.size;
+      const grid = Array.from({ length: n }, function() { return new Array(n).fill(false); });
+      const isFunc = Array.from({ length: n }, function() { return new Array(n).fill(false); });
+
+      function setFunc(r, c, val) {
+        if (r >= 0 && r < n && c >= 0 && c < n) {
+          grid[r][c] = val;
+          isFunc[r][c] = true;
+        }
+      }
+
+      // Finders + separators
+      function placeFinder(r0, c0) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = r0 + dr;
+            const cc = c0 + dc;
+            if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+            const onBorder = dr === -1 || dr === 7 || dc === -1 || dc === 7;
+            const inOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setFunc(rr, cc, !onBorder && (inOuter || inInner));
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, n - 7);
+      placeFinder(n - 7, 0);
+
+      // Timing
+      for (let i = 8; i < n - 8; i++) {
+        setFunc(6, i, i % 2 === 0);
+        setFunc(i, 6, i % 2 === 0);
+      }
+
+      // Dark module
+      setFunc(4 * version + 9, 8, true);
+
+      // Alignment patterns
+      if (spec.align.length > 0) {
+        for (let i = 0; i < spec.align.length; i++) {
+          for (let j = 0; j < spec.align.length; j++) {
+            const ar = spec.align[i];
+            const ac = spec.align[j];
+            if (isFunc[ar][ac]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                setFunc(ar + dr, ac + dc, dark);
+              }
+            }
+          }
+        }
+      }
+
+      // Reserve format areas
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) setFunc(8, i, false);
+        if (!isFunc[i][8]) setFunc(i, 8, false);
+      }
+      for (let i = 0; i < 8; i++) {
+        setFunc(8, n - 1 - i, false);
+        if (i < 7) setFunc(n - 1 - i, 8, false);
+      }
+
+      // Version info (V7..10)
+      if (version >= 7) {
+        let vRem = version;
+        for (let i = 0; i < 12; i++) vRem = (vRem << 1) ^ ((vRem >> 11) * 0x1F25);
+        const vBits = (version << 12) | vRem;
+        for (let i = 0; i < 18; i++) {
+          const bit = ((vBits >> i) & 1) === 1;
+          const a = Math.floor(i / 3);
+          const b = (n - 11) + (i % 3);
+          setFunc(a, b, bit);
+          setFunc(b, a, bit);
+        }
+      }
+
+      // Place data bits
+      let bitIdx = 0;
+      const totalDataBits = finalBytes.length * 8;
+      let upward = true;
+      for (let right = n - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < n; step++) {
+          const r = upward ? n - 1 - step : step;
+          for (let offsetC = 0; offsetC < 2; offsetC++) {
+            const c = right - offsetC;
+            if (!isFunc[r][c]) {
+              let bit = false;
+              if (bitIdx < totalDataBits) {
+                const bByte = finalBytes[bitIdx >> 3];
+                bit = ((bByte >> (7 - (bitIdx & 7))) & 1) === 1;
+                bitIdx++;
+              }
+              grid[r][c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      // Try 8 masks and pick lowest penalty
+      let bestMask = 0;
+      let bestPenalty = Infinity;
+
+      for (let mask = 0; mask < 8; mask++) {
+        const cand = grid.map(function(row, r) {
+          return row.map(function(val, c) {
+            if (isFunc[r][c]) return val;
+            return val !== qrMaskCond(mask, r, c);
+          });
+        });
+        applyFormatInfo(cand, n, mask);
+        const pen = computeQrPenalty(cand, n);
+        if (pen < bestPenalty) {
+          bestPenalty = pen;
+          bestMask = mask;
+        }
+      }
+
+      const finalGrid = grid.map(function(row, r) {
+        return row.map(function(val, c) {
+          if (isFunc[r][c]) return val;
+          return val !== qrMaskCond(bestMask, r, c);
+        });
+      });
+      applyFormatInfo(finalGrid, n, bestMask);
+      return finalGrid;
+    }
+
+    function qrMaskCond(mask, r, c) {
+      switch (mask) {
+        case 0: return (r + c) % 2 === 0;
+        case 1: return r % 2 === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+        case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+        case 7: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+        default: return false;
+      }
+    }
+
+    function applyFormatInfo(mat, n, mask) {
+      // EC Level M = 00
+      const data = mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+      const bits = ((data << 10) | rem) ^ 0x5412;
+
+      for (let i = 0; i <= 5; i++) mat[8][i] = ((bits >> i) & 1) === 1;
+      mat[8][7] = ((bits >> 6) & 1) === 1;
+      mat[8][8] = ((bits >> 7) & 1) === 1;
+      mat[7][8] = ((bits >> 8) & 1) === 1;
+      for (let i = 9; i < 15; i++) mat[14 - i][8] = ((bits >> i) & 1) === 1;
+
+      for (let i = 0; i < 8; i++) mat[n - 1 - i][8] = ((bits >> i) & 1) === 1;
+      for (let i = 8; i < 15; i++) mat[8][n - 15 + i] = ((bits >> i) & 1) === 1;
+    }
+
+    function computeQrPenalty(mat, n) {
+      let penalty = 0;
+      // Rule 1: horizontal & vertical runs >= 5
+      for (let r = 0; r < n; r++) {
+        let runColor = mat[r][0];
+        let runLen = 1;
+        for (let c = 1; c < n; c++) {
+          if (mat[r][c] === runColor) {
+            runLen++;
+          } else {
+            if (runLen >= 5) penalty += 3 + (runLen - 5);
+            runColor = mat[r][c];
+            runLen = 1;
+          }
+        }
+        if (runLen >= 5) penalty += 3 + (runLen - 5);
+      }
+      for (let c = 0; c < n; c++) {
+        let runColor = mat[0][c];
+        let runLen = 1;
+        for (let r = 1; r < n; r++) {
+          if (mat[r][c] === runColor) {
+            runLen++;
+          } else {
+            if (runLen >= 5) penalty += 3 + (runLen - 5);
+            runColor = mat[r][c];
+            runLen = 1;
+          }
+        }
+        if (runLen >= 5) penalty += 3 + (runLen - 5);
+      }
+      // Rule 2: 2x2 blocks
+      for (let r = 0; r < n - 1; r++) {
+        for (let c = 0; c < n - 1; c++) {
+          const b = mat[r][c];
+          if (mat[r][c + 1] === b && mat[r + 1][c] === b && mat[r + 1][c + 1] === b) {
+            penalty += 3;
+          }
+        }
+      }
+      // Rule 3: 1:1:3:1:1 finder-like patterns
+      function hasFinderPattern(arr) {
+        let cnt = 0;
+        for (let i = 0; i <= arr.length - 11; i++) {
+          const p1 = arr[i] && !arr[i + 1] && arr[i + 2] && arr[i + 3] && arr[i + 4] && !arr[i + 5] && arr[i + 6] && !arr[i + 7] && !arr[i + 8] && !arr[i + 9] && !arr[i + 10];
+          const p2 = !arr[i] && !arr[i + 1] && !arr[i + 2] && !arr[i + 3] && arr[i + 4] && !arr[i + 5] && arr[i + 6] && arr[i + 7] && arr[i + 8] && !arr[i + 9] && arr[i + 10];
+          if (p1 || p2) cnt++;
+        }
+        return cnt * 40;
+      }
+      for (let r = 0; r < n; r++) penalty += hasFinderPattern(mat[r]);
+      for (let c = 0; c < n; c++) {
+        const col = [];
+        for (let r = 0; r < n; r++) col.push(mat[r][c]);
+        penalty += hasFinderPattern(col);
+      }
+      // Rule 4: dark ratio
+      let darkCount = 0;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c]) darkCount++;
+        }
+      }
+      const total = n * n;
+      const k = Math.floor(Math.abs(darkCount * 20 - total * 10) / total);
+      penalty += k * 10;
+      return penalty;
+    }
+
+    /* =========================================================================
+       8. UTILITIES
+       ========================================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function csvEscape(val) {
+      const s = String(val === null || val === undefined ? `` : val);
+      return `"` + s.replace(/"/g, `""`) + `"`;
+    }
+
+    function formatKoreanTime(date) {
+      const hh = String(date.getHours()).padStart(2, `0`);
+      const mm = String(date.getMinutes()).padStart(2, `0`);
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      return `${m}/${d} ${hh}:${mm}`;
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
